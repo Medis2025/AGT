@@ -1,0 +1,209 @@
+# =========================================================
+# AGT Gene API Configuration
+# =========================================================
+# This file defines all gene-related external API endpoints,
+# request methods, payload schemas, endpoint aliases,
+# and execution defaults.
+# =========================================================
+
+gene_api:
+
+  service_name: gene_data_service
+
+  base_url: "http://202.96.188.130:7575/api/v1"
+
+  default_method: POST
+
+  timeout: 10
+
+  retry:
+    max_retries: 3
+    backoff_factor: 1.5
+
+  headers:
+    Content-Type: application/json
+
+  # -------------------------------------------------------
+  # Endpoint aliases
+  # -------------------------------------------------------
+  # Used to bridge runtime / plan / executor action names
+  # to actual configured API endpoint names.
+  endpoint_aliases:
+    search_gene: gene_obscure_search
+    search_alias: gene_alias_search
+    search_association: gene_associated_diseases
+    search_evidence: gene_literature
+    search_position: gene_position
+    search_summary: gene_summary
+    search_phenotype: gene_related_phenotypes
+    search_lof_score: gene_lof_score
+    search_drug_connection: gene_drug_connection
+
+  endpoints:
+
+    # -----------------------------------------------------
+    # 1. Gene Name Fuzzy Search
+    # -----------------------------------------------------
+    gene_obscure_search:
+      path: "/test/gene/obscure/search"
+      method: POST
+      description: "Fuzzy search by official gene name"
+      payload_schema:
+        required:
+          - genename
+        optional: []
+      payload_template:
+        genename: "{genename}"
+      response_type: gene_search_list
+
+
+    # -----------------------------------------------------
+    # 2. Gene Alias Fuzzy Search
+    # -----------------------------------------------------
+    gene_alias_search:
+      path: "/gene/ncbisymbols/test"
+      method: POST
+      description: "Fuzzy search by gene alias or symbol synonyms"
+      payload_schema:
+        required:
+          - genename
+        optional: []
+      payload_template:
+        genename: "{genename}"
+      response_type: gene_alias_list
+
+
+    # -----------------------------------------------------
+    # 3. Gene Position
+    # -----------------------------------------------------
+    gene_position:
+      path: "/test/getgene/pos"
+      method: POST
+      description: "Get genomic position for a gene"
+      payload_schema:
+        required:
+          - genename
+        optional: []
+      payload_template:
+        genename: "{genename}"
+      response_type: gene_position
+
+
+    # -----------------------------------------------------
+    # 4. Gene Summary
+    # -----------------------------------------------------
+    gene_summary:
+      path: "/test/getgene/summary"
+      method: POST
+      description: "Get summary or description for a gene"
+      payload_schema:
+        required:
+          - genename
+        optional: []
+      payload_template:
+        genename: "{genename}"
+      response_type: gene_summary
+
+
+    # -----------------------------------------------------
+    # 5. Gene Related Literature
+    # -----------------------------------------------------
+    gene_literature:
+      path: "/gene/pubmed/message"
+      method: POST
+      description: "Retrieve PubMed-related literature for a gene"
+      payload_schema:
+        required:
+          - genename
+        optional:
+          - disease
+          - year__gte
+          - year__lte
+          - dataorder
+          - scoreorder
+          - limit
+          - offset
+          - pubmedtype
+      payload_template:
+        pubmedtype: "gene"
+        gene: "{genename}"
+        disease: ""
+        year__gte: 0
+        year__lte: 0
+        dataorder: "-PubDate"
+        scoreorder: ""
+        limit: 10
+        offset: 0
+      response_type: literature_list
+
+      pagination:
+        limit_param: limit
+        offset_param: offset
+        default_limit: 10
+
+    # -----------------------------------------------------
+    # 6. Gene Related Diseases
+    # -----------------------------------------------------
+    gene_associated_diseases:
+      path: "/demo/associated_conditions/panel"
+      method: POST
+      description: "Retrieve diseases associated with a gene"
+      payload_schema:
+        required:
+          - genename
+        optional: []
+      payload_template:
+        genename: "{genename}"
+      response_type: disease_association_list
+ 
+
+    # -----------------------------------------------------
+    # 7. Gene Related Phenotypes
+    # -----------------------------------------------------
+    gene_related_phenotypes:
+      path: "/gene2hpo_new"
+      method: POST
+      description: "Retrieve phenotype / HPO associations for a gene"
+      payload_schema:
+        required:
+          - genename
+        optional: []
+      payload_template:
+        genename: "{genename}"
+      response_type: phenotype_association_list
+
+
+    # -----------------------------------------------------
+    # 8. Gene Dosage / Prediction Score
+    # -----------------------------------------------------
+    gene_lof_score:
+      path: "/lofgene_search"
+      method: POST
+      description: "Retrieve gene dosage / LoF / prediction scores"
+      payload_schema:
+        required:
+          - genename
+        optional: []
+      payload_template:
+        genename: "{genename}"
+      response_type: gene_score
+
+
+    # -----------------------------------------------------
+    # 9. Gene Pharmacogenomics / Drug Connection
+    # -----------------------------------------------------
+    gene_drug_connection:
+      path: "/gene2connection"
+      method: POST
+      description: "Retrieve pharmacogenomics or drug-related connections for a gene"
+      payload_schema:
+        required:
+          - genename
+        optional:
+          - type
+          - label
+      payload_template:
+        genename: "{genename}"
+        type: 1
+        label: "snp"
+      response_type: drug_connection_list

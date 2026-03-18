@@ -1,0 +1,95 @@
+# =========================================================
+# AGT LLM Configuration
+# =========================================================
+# This file defines the configuration for language models
+# used across AGT, including API provider, models, and
+# generation parameters.
+# =========================================================
+
+llm:
+
+  provider: deepseek
+
+  # -----------------------------------------------------
+  # API Connection
+  # -----------------------------------------------------
+
+  api:
+
+    base_url: "https://api.deepseek.com"
+
+    api_key_env: "DEEPSEEK_API_KEY"
+
+    timeout: 60
+
+    max_retries: 2
+
+
+  # -----------------------------------------------------
+  # Models
+  # -----------------------------------------------------
+
+  models:
+
+    default: deepseek-chat
+
+    fast: deepseek-chat
+
+    reasoning: deepseek-chat
+
+
+  # -----------------------------------------------------
+  # Generation Parameters
+  # -----------------------------------------------------
+
+  generation:
+
+    temperature: 0.2
+
+    max_tokens: 2048
+
+    top_p: 0.9
+
+    frequency_penalty: 0
+
+    presence_penalty: 0
+
+
+  # -----------------------------------------------------
+  # System Prompt Behavior
+  # -----------------------------------------------------
+
+  prompts:
+
+    include_system_prompt: true
+
+    enable_prompt_logging: true
+
+    save_prompt_outputs: true
+
+
+  # -----------------------------------------------------
+  # Agent Task Models
+  # -----------------------------------------------------
+
+  tasks:
+
+    query_parsing:
+
+      model: deepseek-chat
+      temperature: 0
+
+    slot_filling:
+
+      model: deepseek-chat
+      temperature: 0
+
+    planning:
+
+      model: deepseek-chat
+      temperature: 0.2
+
+    final_response:
+
+      model: deepseek-chat
+      temperature: 0.3

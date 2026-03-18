@@ -1,0 +1,3224 @@
+==================================================
+FILE: assemble_output_node.py
+==================================================
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+assemble_output_node.py
+
+AGT gene_data branch - Assemble Output Node
+
+职责
+----
+1. 从 state 中读取 request / plan / slot_status / raw_results / normalized_results / errors
+2. 汇总 node 执行情况
+3. 生成统一 output_schema 风格的最终输出
+4. 写回 state["output"]
+
+设计原则
+--------
+- 本节点不负责“执行工具”
+- 本节点不负责“归一化原始结果”
+- 本节点只负责“把当前 state 组装成对外输出”
+
+推荐输出结构
+------------
+state["output"] = {
+    "success": bool,
+    "message": str,
+    "data": list | dict,
+    "meta": {
+        ...
+    },
+    "errors": [...]
+}
+
+兼容性
+------
+本文件尽量兼容以下情况：
+- normalized_results 是 list
+- normalized_results 是 dict
+- raw_results 是 list
+- plan.steps 是 dict list
+- state 中部分字段不存在
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+from dataclasses import asdict, is_dataclass
+from typing import Any, Dict, List, Optional
+
+
+# =========================================================
+# 基础工具函数
+# =========================================================
+
+def _to_dict(obj: Any) -> Any:
+    """
+    尽量把对象转成 dict / primitive，兼容：
+    - dict
+    - dataclass
+    - pydantic(v1/v2)-like
+    - 普通对象
+    """
+    if obj is None:
+        return None
+
+    if isinstance(obj, dict):
+        return obj
+
+    if isinstance(obj, (list, tuple)):
+        return [_to_dict(x) for x in obj]
+
+    if is_dataclass(obj):
+        return asdict(obj)
+
+    if hasattr(obj, "model_dump") and callable(getattr(obj, "model_dump")):
+        try:
+            return obj.model_dump()
+        except Exception:
+            pass
+
+    if hasattr(obj, "dict") and callable(getattr(obj, "dict")):
+        try:
+            return obj.dict()
+        except Exception:
+            pass
+
+    if hasattr(obj, "__dict__"):
+        try:
+            return {
+                k: _to_dict(v)
+                for k, v in vars(obj).items()
+                if not k.startswith("_")
+            }
+        except Exception:
+            pass
+
+    return obj
+
+
+def _deepcopy_if_possible(obj: Any) -> Any:
+    try:
+        return copy.deepcopy(obj)
+    except Exception:
+        return obj
+
+
+def _is_empty_value(v: Any) -> bool:
+    return v is None or v == "" or v == [] or v == {}
+
+
+def _safe_list(v: Any) -> List[Any]:
+    if v is None:
+        return []
+    if isinstance(v, list):
+        return v
+    return [v]
+
+
+def _safe_get(d: Any, key: str, default: Any = None) -> Any:
+    if d is None:
+        return default
+    if isinstance(d, dict):
+        return d.get(key, default)
+    return getattr(d, key, default)
+
+
+# =========================================================
+# plan / slot / result 提取
+# =========================================================
+
+def _extract_steps(plan: Optional[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    if not plan:
+        return []
+
+    steps = plan.get("steps")
+    if steps is None:
+        steps = plan.get("plan_steps")
+    if steps is None:
+        return []
+
+    return [_to_dict(x) or {} for x in steps]
+
+
+def _extract_ready_summary(steps: List[Dict[str, Any]]) -> Dict[str, int]:
+    total = len(steps)
+    ready = 0
+    unready = 0
+
+    for s in steps:
+        if s.get("is_ready") is True:
+            ready += 1
+        else:
+            unready += 1
+
+    return {
+        "total_steps": total,
+        "ready_steps": ready,
+        "unready_steps": unready,
+    }
+
+
+def _extract_slot_summary(slot_status: List[Dict[str, Any]]) -> Dict[str, Any]:
+    total = len(slot_status)
+    ready = sum(1 for x in slot_status if x.get("is_ready") is True)
+    missing_details = []
+
+    for x in slot_status:
+        missing_slots = x.get("missing_slots") or []
+        if missing_slots:
+            missing_details.append(
+                {
+                    "step_id": x.get("step_id"),
+                    "tool_name": x.get("tool_name"),
+                    "missing_slots": missing_slots,
+                }
+            )
+
+    return {
+        "total_slot_status": total,
+        "ready_slot_steps": ready,
+        "unready_slot_steps": total - ready,
+        "missing_slot_details": missing_details,
+    }
+
+
+def _normalize_final_data(
+    normalized_results: Any,
+    raw_results: Any,
+) -> Any:
+    """
+    优先使用 normalized_results；
+    若没有，则回退到 raw_results；
+    若都没有，则返回 []。
+    """
+    normalized_results = _to_dict(normalized_results)
+    raw_results = _to_dict(raw_results)
+
+    if not _is_empty_value(normalized_results):
+        return normalized_results
+
+    if not _is_empty_value(raw_results):
+        return raw_results
+
+    return []
+
+
+def _count_data_items(data: Any) -> int:
+    if data is None:
+        return 0
+    if isinstance(data, list):
+        return len(data)
+    if isinstance(data, dict):
+        # 如果标准化结果里有 items，优先统计 items
+        items = data.get("items")
+        if isinstance(items, list):
+            return len(items)
+        return 1
+    return 1
+
+
+def _extract_failed_steps_from_results(
+    steps: List[Dict[str, Any]],
+    raw_results: Any,
+    normalized_results: Any,
+) -> List[Dict[str, Any]]:
+    """
+    尝试从 step / raw_results / normalized_results 推断失败步骤。
+    第一版采用保守策略：
+    - step is_ready=False -> 记为未就绪失败
+    - 若 raw_results 中某项带 success=False / ok=False，也收集
+    """
+    failed: List[Dict[str, Any]] = []
+
+    for s in steps:
+        if s.get("is_ready") is False:
+            failed.append(
+                {
+                    "step_id": s.get("step_id") or s.get("id"),
+                    "tool_name": s.get("tool_name") or s.get("tool"),
+                    "reason": "step_not_ready",
+                    "missing_slots": s.get("missing_slots") or [],
+                }
+            )
+
+    for source in [raw_results, normalized_results]:
+        source = _to_dict(source)
+
+        if isinstance(source, list):
+            for item in source:
+                item = _to_dict(item) or {}
+                if item.get("success") is False or item.get("ok") is False:
+                    failed.append(
+                        {
+                            "step_id": item.get("step_id"),
+                            "tool_name": item.get("tool_name") or item.get("tool"),
+                            "reason": item.get("error") or item.get("message") or "execution_failed",
+                        }
+                    )
+
+        elif isinstance(source, dict):
+            items = source.get("items")
+            if isinstance(items, list):
+                for item in items:
+                    item = _to_dict(item) or {}
+                    if item.get("success") is False or item.get("ok") is False:
+                        failed.append(
+                            {
+                                "step_id": item.get("step_id"),
+                                "tool_name": item.get("tool_name") or item.get("tool"),
+                                "reason": item.get("error") or item.get("message") or "execution_failed",
+                            }
+                        )
+
+    return failed
+
+
+def _build_message(
+    success: bool,
+    data_count: int,
+    ready_steps: int,
+    total_steps: int,
+    errors: List[Any],
+) -> str:
+    if success:
+        if total_steps == 0:
+            return "No plan steps found, output assembled successfully."
+        return (
+            f"Output assembled successfully. "
+            f"{ready_steps}/{total_steps} step(s) ready, "
+            f"{data_count} item(s) in final data."
+        )
+
+    if errors:
+        return (
+            f"Output assembled with errors. "
+            f"{ready_steps}/{total_steps} step(s) ready, "
+            f"{len(errors)} error(s) captured."
+        )
+
+    return (
+        f"Output assembled but not fully successful. "
+        f"{ready_steps}/{total_steps} step(s) ready."
+    )
+
+
+# =========================================================
+# 对外主函数
+# =========================================================
+
+def assemble_output_node(state: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Assemble output node 主入口。
+
+    Parameters
+    ----------
+    state : Dict[str, Any]
+
+    Returns
+    -------
+    Dict[str, Any]
+        updated state
+    """
+    if state is None:
+        raise ValueError("assemble_output_node received None state")
+
+    new_state = _deepcopy_if_possible(state)
+
+    if "errors" not in new_state or new_state["errors"] is None:
+        new_state["errors"] = []
+    if "meta" not in new_state or new_state["meta"] is None:
+        new_state["meta"] = {}
+
+    request = _to_dict(new_state.get("request")) or {}
+    parsed_query = _to_dict(new_state.get("parsed_query")) or {}
+    semantic = _to_dict(new_state.get("semantic")) or {}
+    plan = _to_dict(new_state.get("plan")) or {}
+    slot_status = _to_dict(new_state.get("slot_status")) or []
+    raw_results = new_state.get("raw_results")
+    normalized_results = new_state.get("normalized_results")
+    errors = _to_dict(new_state.get("errors")) or []
+
+    node_meta: Dict[str, Any] = {
+        "node": "assemble_output_node",
+        "ok": True,
+    }
+
+    try:
+        steps = _extract_steps(plan)
+        ready_summary = _extract_ready_summary(steps)
+        slot_summary = _extract_slot_summary(slot_status if isinstance(slot_status, list) else [])
+
+        final_data = _normalize_final_data(
+            normalized_results=normalized_results,
+            raw_results=raw_results,
+        )
+        data_count = _count_data_items(final_data)
+
+        failed_steps = _extract_failed_steps_from_results(
+            steps=steps,
+            raw_results=raw_results,
+            normalized_results=normalized_results,
+        )
+
+        # success 判定策略（第一版尽量稳）
+        # 1. 没有 state-level errors
+        # 2. 至少有一项 final_data，或者所有 step 都 ready 且没有 failed_steps
+        no_errors = len(errors) == 0
+        has_data = data_count > 0
+        all_ready = (
+            ready_summary["total_steps"] > 0 and
+            ready_summary["ready_steps"] == ready_summary["total_steps"]
+        )
+        no_failed_steps = len(failed_steps) == 0
+
+        success = bool(no_errors and (has_data or (all_ready and no_failed_steps)))
+
+        message = _build_message(
+            success=success,
+            data_count=data_count,
+            ready_steps=ready_summary["ready_steps"],
+            total_steps=ready_summary["total_steps"],
+            errors=errors,
+        )
+
+        output = {
+            "success": success,
+            "message": message,
+            "data": final_data,
+            "meta": {
+                "branch": "gene_data",
+                "request_query": request.get("query"),
+                "intent": parsed_query.get("intent") or semantic.get("intent"),
+                "data_count": data_count,
+                "plan_summary": ready_summary,
+                "slot_summary": slot_summary,
+                "failed_steps": failed_steps,
+                "node_meta": {
+                    "fill_slots_node": _safe_get(new_state.get("meta"), "fill_slots_node"),
+                    "normalize_results_node": _safe_get(new_state.get("meta"), "normalize_results_node"),
+                    "assemble_output_node": node_meta,
+                },
+            },
+            "errors": errors,
+        }
+
+        new_state["output"] = output
+
+        node_meta["data_count"] = data_count
+        node_meta["success"] = success
+        node_meta["total_steps"] = ready_summary["total_steps"]
+        node_meta["ready_steps"] = ready_summary["ready_steps"]
+        node_meta["failed_steps_count"] = len(failed_steps)
+
+        new_state["meta"]["assemble_output_node"] = node_meta
+        new_state["final"] = output  # 可选别名，方便 runtime 直接读取
+
+        return new_state
+
+    except Exception as e:
+        node_meta["ok"] = False
+        node_meta["error"] = f"{type(e).__name__}: {str(e)}"
+
+        new_state["errors"].append(
+            {
+                "node": "assemble_output_node",
+                "type": type(e).__name__,
+                "message": str(e),
+            }
+        )
+
+        fallback_output = {
+            "success": False,
+            "message": f"assemble_output_node failed: {type(e).__name__}: {str(e)}",
+            "data": [],
+            "meta": {
+                "branch": "gene_data",
+                "node": "assemble_output_node",
+            },
+            "errors": new_state["errors"],
+        }
+
+        new_state["output"] = fallback_output
+        new_state["final"] = fallback_output
+        new_state["meta"]["assemble_output_node"] = node_meta
+
+        return new_state
+
+
+# =========================================================
+# 命令行调试 / 单测入口
+# =========================================================
+
+if __name__ == "__main__":
+    demo_state = {
+        "request": {
+            "query": "TP53",
+            "params": {
+                "limit": 5
+            }
+        },
+        "parsed_query": {
+            "intent": "gene_search",
+            "normalized_text": "TP53",
+            "slots": {
+                "genename": "TP53"
+            }
+        },
+        "semantic": {
+            "intent": "gene_lookup"
+        },
+        "plan": {
+            "steps": [
+                {
+                    "step_id": "step_1",
+                    "tool_name": "gene_obscure_search",
+                    "required_slots": ["genename"],
+                    "input_args": {
+                        "genename": "TP53",
+                        "limit": 5
+                    },
+                    "missing_slots": [],
+                    "is_ready": True
+                },
+                {
+                    "step_id": "step_2",
+                    "tool_name": "gene_alias_search",
+                    "required_slots": ["alias"],
+                    "input_args": {},
+                    "missing_slots": ["alias"],
+                    "is_ready": False
+                }
+            ]
+        },
+        "slot_status": [
+            {
+                "step_id": "step_1",
+                "tool_name": "gene_obscure_search",
+                "missing_slots": [],
+                "is_ready": True
+            },
+            {
+                "step_id": "step_2",
+                "tool_name": "gene_alias_search",
+                "missing_slots": ["alias"],
+                "is_ready": False
+            }
+        ],
+        "raw_results": [
+            {
+                "step_id": "step_1",
+                "tool_name": "gene_obscure_search",
+                "success": True,
+                "items": [
+                    {
+                        "gene": "TP53",
+                        "score": 0.98
+                    }
+                ]
+            }
+        ],
+        "normalized_results": {
+            "items": [
+                {
+                    "gene_symbol": "TP53",
+                    "gene_name": "tumor protein p53",
+                    "source": "demo_api"
+                }
+            ]
+        },
+        "errors": [],
+        "meta": {
+            "fill_slots_node": {
+                "node": "fill_slots_node",
+                "ok": True
+            },
+            "normalize_results_node": {
+                "node": "normalize_results_node",
+                "ok": True
+            }
+        }
+    }
+
+    result = assemble_output_node(demo_state)
+
+    print("=" * 80)
+    print("ASSEMBLE OUTPUT NODE DEMO RESULT")
+    print("=" * 80)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+==================================================
+FILE: build_plan_node.py
+==================================================
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+AGT Gene Data Build Plan Node
+
+build_plan_node.py
+
+职责：
+1. 读取 state.parsed_query
+2. 将 query_units 转换为 ExecutionPlan
+3. 为每个 query unit 生成对应 PlanTask
+4. 写回 state.plan
+
+当前版本：
+- 采用规则式 task mapping
+- 生成最小可执行顺序计划
+- 不处理复杂依赖图
+"""
+
+from __future__ import annotations
+
+from typing import Any, Dict, List, Optional, Tuple
+
+from AGT.branches.gene_data.schemas.state_schema import GeneDataState
+from AGT.branches.gene_data.schemas.parsed_query_schema import ParsedQuery, QueryUnit
+from AGT.branches.gene_data.schemas.plan_schema import (
+    ExecutionPlan,
+    PlanTask,
+    PlanDependency,
+)
+
+
+class BuildPlanNode:
+    """
+    Build execution plan from parsed query.
+    """
+
+    def __init__(self, config: Optional[Dict[str, Any]] = None) -> None:
+        self.config = config or {}
+
+    # ------------------------------------------------------------------
+    # Public API
+    # ------------------------------------------------------------------
+
+    def run(self, state: GeneDataState) -> GeneDataState:
+        """
+        Execute build_plan node.
+        """
+        self._validate_state(state)
+
+        parsed_query = state.parsed_query
+        tasks = self._build_tasks(parsed_query)
+        dependencies = self._build_dependencies(tasks)
+
+        plan = ExecutionPlan(
+            tasks=tasks,
+            dependencies=dependencies,
+            execution_mode="sequential",
+            status="ready",
+            is_valid=len(tasks) > 0,
+            confidence=self._estimate_plan_confidence(parsed_query, tasks),
+            metadata={
+                "planner": "rule_based_v1",
+                "task_count": len(tasks),
+                "dependency_count": len(dependencies),
+            },
+        )
+
+        state.plan = plan
+        state.status = "plan_built"
+        return state
+
+    def invoke(self, state: GeneDataState) -> GeneDataState:
+        """
+        Alias of run().
+        """
+        return self.run(state)
+
+    # ------------------------------------------------------------------
+    # Validation
+    # ------------------------------------------------------------------
+
+    def _validate_state(self, state: Any) -> None:
+        """
+        Validate state object.
+        """
+        if state is None:
+            raise ValueError("BuildPlanNode received empty state.")
+
+        if not isinstance(state, GeneDataState):
+            raise TypeError(
+                f"BuildPlanNode expects GeneDataState, got {type(state).__name__}."
+            )
+
+        if state.parsed_query is None:
+            raise ValueError("GeneDataState.parsed_query cannot be None for build_plan.")
+
+        if not isinstance(state.parsed_query, ParsedQuery):
+            raise TypeError(
+                f"BuildPlanNode expects ParsedQuery, got {type(state.parsed_query).__name__}."
+            )
+
+    # ------------------------------------------------------------------
+    # Core planning logic
+    # ------------------------------------------------------------------
+
+    def _build_tasks(self, parsed_query: ParsedQuery) -> List[PlanTask]:
+        """
+        Build plan tasks from parsed query units.
+        """
+        tasks: List[PlanTask] = []
+        seen_keys = set()
+
+        query_units = parsed_query.query_units or []
+
+        if not query_units:
+            # fallback: make one weak generic task
+            task = PlanTask(
+                task_id="task_001",
+                task_name="generic_gene_search",
+                tool_name="gene_search_tool",
+                action="search_gene",
+                parameters={
+                    "query": parsed_query.raw_query,
+                    "constraints": parsed_query.constraints,
+                },
+                priority=100,
+                description="Fallback generic gene search task",
+                confidence=0.60,
+                metadata={"generated_from": "fallback"},
+            )
+            return [task]
+
+        for idx, unit in enumerate(query_units, start=1):
+            task_name, tool_name, action, priority = self._map_query_unit_to_task(unit)
+
+            parameters = self._build_task_parameters(unit, parsed_query)
+
+            dedup_key = (
+                task_name,
+                tool_name,
+                action,
+                tuple(sorted(parameters.items(), key=lambda x: x[0])),
+            )
+
+            if dedup_key in seen_keys:
+                continue
+            seen_keys.add(dedup_key)
+
+            task = PlanTask(
+                task_id=f"task_{idx:03d}",
+                task_name=task_name,
+                tool_name=tool_name,
+                action=action,
+                parameters=parameters,
+                priority=priority,
+                status="pending",
+                depends_on=[],
+                optional=False,
+                retryable=True,
+                description=f"Generated from query unit: entity={unit.entity_text}, intent={unit.intent}",
+                confidence=0.90,
+                metadata={
+                    "generated_from": "query_unit",
+                    "entity_text": unit.entity_text,
+                    "intent": unit.intent,
+                    "entity_type": unit.entity_type,
+                },
+            )
+            tasks.append(task)
+
+        # 按 priority 排序后，重新稳定 task_id（可选）
+        tasks = sorted(tasks, key=lambda item: item.priority)
+        for idx, task in enumerate(tasks, start=1):
+            task.task_id = f"task_{idx:03d}"
+
+        return tasks
+
+    def _map_query_unit_to_task(
+        self,
+        unit: QueryUnit,
+    ) -> Tuple[str, str, str, int]:
+        """
+        Map one QueryUnit to (task_name, tool_name, action, priority).
+        """
+        intent = unit.intent
+
+        mapping = {
+            "alias_search": (
+                "gene_alias_search",
+                "gene_alias_search_tool",
+                "search_alias",
+                10,
+            ),
+            "disease_association": (
+                "gene_disease_association_search",
+                "gene_disease_association_tool",
+                "search_association",
+                20,
+            ),
+            "evidence_search": (
+                "gene_evidence_search",
+                "gene_evidence_search_tool",
+                "search_evidence",
+                30,
+            ),
+            "gene_search": (
+                "generic_gene_search",
+                "gene_search_tool",
+                "search_gene",
+                40,
+            ),
+        }
+
+        return mapping.get(
+            intent,
+            (
+                "generic_gene_search",
+                "gene_search_tool",
+                "search_gene",
+                100,
+            ),
+        )
+
+    def _build_task_parameters(
+        self,
+        unit: QueryUnit,
+        parsed_query: ParsedQuery,
+    ) -> Dict[str, Any]:
+        """
+        Build parameters for one task.
+        """
+        params: Dict[str, Any] = {}
+
+        if unit.entity_text:
+            # 当前默认 entity 是 gene symbol
+            params["gene_symbol"] = unit.normalized_entity or unit.entity_text
+
+        if unit.constraints:
+            params.update(unit.constraints)
+
+        # 某些 planner 也会保留原 query 供 executor 或 debug 使用
+        params["raw_query"] = parsed_query.raw_query
+
+        return params
+
+    def _build_dependencies(self, tasks: List[PlanTask]) -> List[PlanDependency]:
+        """
+        Build simple dependencies between tasks.
+
+        当前版本策略：
+        - alias_search 可作为上游
+        - disease_association / evidence_search 可软依赖 alias_search
+        """
+        dependencies: List[PlanDependency] = []
+
+        alias_task_ids = [
+            task.task_id
+            for task in tasks
+            if task.task_name == "gene_alias_search"
+        ]
+
+        for task in tasks:
+            if task.task_name in {
+                "gene_disease_association_search",
+                "gene_evidence_search",
+            } and alias_task_ids:
+                # 简单挂第一个 alias task
+                upstream = alias_task_ids[0]
+                if upstream != task.task_id:
+                    task.depends_on.append(upstream)
+                    dependencies.append(
+                        PlanDependency(
+                            upstream_task_id=upstream,
+                            downstream_task_id=task.task_id,
+                            dependency_type="soft",
+                            description="Alias search may improve downstream normalization",
+                            metadata={"planner": "rule_based_v1"},
+                        )
+                    )
+
+        return dependencies
+
+    def _estimate_plan_confidence(
+        self,
+        parsed_query: ParsedQuery,
+        tasks: List[PlanTask],
+    ) -> float:
+        """
+        Estimate simple plan confidence.
+        """
+        if parsed_query.query_units and tasks:
+            return 0.93
+        if tasks:
+            return 0.75
+        return 0.40
+
+
+# ----------------------------------------------------------------------
+# Local test
+# ----------------------------------------------------------------------
+
+if __name__ == "__main__":
+
+    print("=" * 60)
+    print("BuildPlanNode Test")
+    print("=" * 60)
+
+    from AGT.branches.gene_data.schemas.request_schema import GeneDataRequest
+    from AGT.branches.gene_data.schemas.state_schema import GeneDataState
+    from AGT.branches.gene_data.schemas.parsed_query_schema import ParsedQuery, QueryUnit
+
+    request = GeneDataRequest(
+        query="查 TP53 和 BRCA1 的别名及相关疾病，重点看乳腺癌",
+        user_id="demo_user",
+        source="local_test",
+    )
+
+    parsed_query = ParsedQuery(
+        raw_query=request.query,
+        entities=["TP53", "BRCA1"],
+        intents=["alias_search", "disease_association"],
+        query_units=[
+            QueryUnit(
+                entity_text="TP53",
+                intent="alias_search",
+                entity_type="gene",
+                normalized_entity="TP53",
+            ),
+            QueryUnit(
+                entity_text="TP53",
+                intent="disease_association",
+                entity_type="gene",
+                normalized_entity="TP53",
+                constraints={"focus": "乳腺癌"},
+            ),
+            QueryUnit(
+                entity_text="BRCA1",
+                intent="alias_search",
+                entity_type="gene",
+                normalized_entity="BRCA1",
+            ),
+            QueryUnit(
+                entity_text="BRCA1",
+                intent="disease_association",
+                entity_type="gene",
+                normalized_entity="BRCA1",
+                constraints={"focus": "乳腺癌"},
+            ),
+        ],
+        constraints={"focus": "乳腺癌"},
+        semantic_tags=["multi_entity", "multi_intent", "gene_query"],
+        needs_disambiguation=False,
+        confidence=0.92,
+        metadata={"source": "local_test"},
+    )
+
+    state = GeneDataState(
+        request=request,
+        branch_name="gene_data",
+        status="query_parsed",
+        parsed_query=parsed_query,
+    )
+
+    node = BuildPlanNode(config={"debug": True})
+    new_state = node.run(state)
+
+    print("\nExecution Plan Object:")
+    print(new_state.plan)
+
+    print("\nExecution Plan Dict:")
+    print(new_state.plan.to_dict() if new_state.plan else None)
+
+    print("\nTasks In Priority Order:")
+    if new_state.plan:
+        for task in new_state.plan.get_tasks_in_priority_order():
+            print(
+                f"- {task.task_id} | {task.task_name} | {task.tool_name} | "
+                f"priority={task.priority} | depends_on={task.depends_on}"
+            )
+
+    print("\nState Status:")
+    print(new_state.status)
+==================================================
+FILE: execute_tools_node.py
+==================================================
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+AGT Gene Data Execute Tools Node
+
+execute_tools_node.py
+
+职责：
+1. 读取 state.plan
+2. 将 PlanTask 转换为 ToolCall
+3. 调用 registry / executor / api_client 执行工具
+4. 将结果统一封装为 ToolResult + RawResult
+5. 写回 state.raw_results / state.raw_result_bundle
+
+当前版本：
+- 支持顺序执行
+- 尽量兼容多种 registry / executor 接口
+- 不在这里做 normalize
+"""
+
+from __future__ import annotations
+
+import time
+from typing import Any, Dict, List, Optional
+
+from AGT.branches.gene_data.schemas.state_schema import GeneDataState
+from AGT.branches.gene_data.schemas.plan_schema import ExecutionPlan, PlanTask
+from AGT.branches.gene_data.schemas.tool_schema import ToolCall, ToolResult, ToolBatch
+from AGT.branches.gene_data.schemas.raw_result_schema import (
+    ResultSource,
+    RawRecord,
+    RawResult,
+    RawResultBundle,
+)
+
+try:
+    from AGT.branches.gene_data.tools.registry import ToolRegistry
+except Exception:
+    ToolRegistry = None  # type: ignore
+
+
+class ExecuteToolsNode:
+    """
+    Execute tool calls generated from ExecutionPlan.
+    """
+
+    def __init__(
+        self,
+        config: Optional[Dict[str, Any]] = None,
+        api_client: Optional[Any] = None,
+        registry: Optional[Any] = None,
+        executor: Optional[Any] = None,
+    ) -> None:
+        self.config = config or {}
+        self.api_client = api_client
+        self.registry = registry or self._try_build_registry()
+        self.executor = executor
+
+    # ------------------------------------------------------------------
+    # Public API
+    # ------------------------------------------------------------------
+
+    def run(self, state: GeneDataState) -> GeneDataState:
+        """
+        Execute all tasks in state.plan.
+        """
+        self._validate_state(state)
+
+        plan = state.plan
+        tasks = plan.get_tasks_in_priority_order()
+
+        tool_batch = ToolBatch(
+            batch_id=f"batch_{state.request.request_id}",
+            request_id=state.request.request_id,
+            execution_mode=plan.execution_mode,
+            status="running",
+            metadata={"generated_from": "execute_tools_node"},
+        )
+
+        raw_result_bundle = RawResultBundle(
+            results=[],
+            request_id=state.request.request_id,
+            batch_id=tool_batch.batch_id,
+            status="running",
+            success=True,
+            metadata={"generated_from": "execute_tools_node"},
+        )
+
+        for idx, task in enumerate(tasks, start=1):
+            tool_call = self._task_to_tool_call(
+                task=task,
+                request_id=state.request.request_id,
+                call_index=idx,
+            )
+            tool_batch.add_call(tool_call)
+
+            tool_result = self._execute_one_tool_call(tool_call)
+            raw_result = self._tool_result_to_raw_result(tool_call, task, tool_result)
+
+            if hasattr(state, "add_raw_result") and callable(state.add_raw_result):
+                state.add_raw_result(raw_result)
+            else:
+                state.raw_results.append(raw_result)
+
+            raw_result_bundle.add_result(raw_result)
+
+            if not tool_result.success:
+                raw_result_bundle.success = False
+
+        tool_batch.status = "completed"
+        raw_result_bundle.status = "completed" if raw_result_bundle.success else "partial_failed"
+
+        state.raw_result_bundle = raw_result_bundle
+        state.meta["tool_batch"] = tool_batch.to_dict()
+        state.status = "tools_executed"
+
+        return state
+
+    def invoke(self, state: GeneDataState) -> GeneDataState:
+        """
+        Alias of run().
+        """
+        return self.run(state)
+
+    # ------------------------------------------------------------------
+    # Validation
+    # ------------------------------------------------------------------
+
+    def _validate_state(self, state: Any) -> None:
+        """
+        Validate state and plan.
+        """
+        if state is None:
+            raise ValueError("ExecuteToolsNode received empty state.")
+
+        if not isinstance(state, GeneDataState):
+            raise TypeError(
+                f"ExecuteToolsNode expects GeneDataState, got {type(state).__name__}."
+            )
+
+        if state.plan is None:
+            raise ValueError("GeneDataState.plan cannot be None for execute_tools.")
+
+        if not isinstance(state.plan, ExecutionPlan):
+            raise TypeError(
+                f"ExecuteToolsNode expects ExecutionPlan, got {type(state.plan).__name__}."
+            )
+
+    # ------------------------------------------------------------------
+    # Registry / Executor setup
+    # ------------------------------------------------------------------
+
+    def _try_build_registry(self) -> Optional[Any]:
+        """
+        Try to build registry instance if available.
+        """
+        if ToolRegistry is None:
+            return None
+
+        try:
+            return ToolRegistry(config=self.config)
+        except TypeError:
+            try:
+                return ToolRegistry()
+            except Exception:
+                return None
+        except Exception:
+            return None
+
+    # ------------------------------------------------------------------
+    # Task -> ToolCall
+    # ------------------------------------------------------------------
+
+    def _task_to_tool_call(
+        self,
+        task: PlanTask,
+        request_id: str,
+        call_index: int,
+    ) -> ToolCall:
+        """
+        Convert one PlanTask to ToolCall.
+        """
+        timeout_seconds = None
+        if isinstance(self.config, dict):
+            timeout_seconds = (
+                self.config.get("runtime", {})
+                .get("tool_timeout_seconds")
+                if isinstance(self.config.get("runtime"), dict)
+                else None
+            )
+
+        return ToolCall(
+            call_id=f"call_{call_index:03d}",
+            tool_name=task.tool_name or task.task_name,
+            action=task.action,
+            parameters=task.parameters.copy(),
+            related_task_id=task.task_id,
+            request_id=request_id,
+            priority=task.priority,
+            status="pending",
+            retry_count=0,
+            max_retries=1 if task.retryable else 0,
+            timeout_seconds=timeout_seconds,
+            confidence=task.confidence,
+            metadata={
+                "task_name": task.task_name,
+                "generated_from": "plan_task",
+            },
+        )
+
+    # ------------------------------------------------------------------
+    # Core execution
+    # ------------------------------------------------------------------
+
+    def _execute_one_tool_call(self, tool_call: ToolCall) -> ToolResult:
+        """
+        Execute one tool call through registry / executor / api_client.
+
+        支持多种接口回退：
+        1. registry.execute(...)
+        2. registry.execute_tool(...)
+        3. registry.run(...)
+        4. executor.execute(...)
+        5. executor.run(...)
+        6. 返回失败 ToolResult
+        """
+        start = time.perf_counter()
+
+        try:
+            raw_response = None
+
+            if self.registry is not None:
+                raw_response = self._try_registry_execute(self.registry, tool_call)
+
+            if raw_response is None and self.executor is not None:
+                raw_response = self._try_executor_execute(self.executor, tool_call)
+
+            if raw_response is None:
+                return ToolResult(
+                    call_id=tool_call.call_id,
+                    tool_name=tool_call.tool_name,
+                    success=False,
+                    status="failed",
+                    raw_payload=None,
+                    parsed_payload=None,
+                    error_type="ExecutionUnavailable",
+                    error_message=(
+                        "No compatible registry/executor execution path available "
+                        f"for tool '{tool_call.tool_name}'."
+                    ),
+                    latency_ms=(time.perf_counter() - start) * 1000.0,
+                    http_status=None,
+                    metadata={"action": tool_call.action},
+                )
+
+            result = self._coerce_tool_result(tool_call, raw_response)
+            result.latency_ms = (time.perf_counter() - start) * 1000.0
+            return result
+
+        except Exception as exc:
+            return ToolResult(
+                call_id=tool_call.call_id,
+                tool_name=tool_call.tool_name,
+                success=False,
+                status="failed",
+                raw_payload=None,
+                parsed_payload=None,
+                error_type=exc.__class__.__name__,
+                error_message=str(exc),
+                latency_ms=(time.perf_counter() - start) * 1000.0,
+                http_status=None,
+                metadata={"action": tool_call.action},
+            )
+
+    def _try_registry_execute(self, registry: Any, tool_call: ToolCall) -> Any:
+        """
+        Try multiple registry execution method names.
+        """
+        candidate_methods = [
+            "execute",
+            "execute_tool",
+            "run",
+            "dispatch",
+            "invoke",
+        ]
+
+        for method_name in candidate_methods:
+            method = getattr(registry, method_name, None)
+            if not callable(method):
+                continue
+
+            # 尝试几种常见参数形式
+            call_patterns = [
+                lambda: method(tool_call=tool_call, api_client=self.api_client),
+                lambda: method(tool_call=tool_call),
+                lambda: method(tool_name=tool_call.tool_name, parameters=tool_call.parameters, action=tool_call.action),
+                lambda: method(tool_call.tool_name, tool_call.parameters),
+            ]
+
+            for fn in call_patterns:
+                try:
+                    return fn()
+                except TypeError:
+                    continue
+
+        return None
+
+    def _try_executor_execute(self, executor: Any, tool_call: ToolCall) -> Any:
+        """
+        Try multiple executor execution method names.
+        """
+        candidate_methods = [
+            "execute",
+            "run",
+            "invoke",
+        ]
+
+        for method_name in candidate_methods:
+            method = getattr(executor, method_name, None)
+            if not callable(method):
+                continue
+
+            call_patterns = [
+                lambda: method(tool_call=tool_call, api_client=self.api_client),
+                lambda: method(tool_call=tool_call),
+                lambda: method(tool_name=tool_call.tool_name, parameters=tool_call.parameters, action=tool_call.action),
+                lambda: method(tool_call.tool_name, tool_call.parameters),
+            ]
+
+            for fn in call_patterns:
+                try:
+                    return fn()
+                except TypeError:
+                    continue
+
+        return None
+
+    # ------------------------------------------------------------------
+    # Result coercion
+    # ------------------------------------------------------------------
+
+    def _coerce_tool_result(self, tool_call: ToolCall, raw_response: Any) -> ToolResult:
+        """
+        Convert arbitrary execution response into ToolResult.
+        """
+        if isinstance(raw_response, ToolResult):
+            return raw_response
+
+        if isinstance(raw_response, dict):
+            success = bool(raw_response.get("success", True))
+            status = raw_response.get("status", "completed" if success else "failed")
+
+            return ToolResult(
+                call_id=raw_response.get("call_id", tool_call.call_id),
+                tool_name=raw_response.get("tool_name", tool_call.tool_name),
+                success=success,
+                status=status,
+                raw_payload=raw_response.get("raw_payload", raw_response),
+                parsed_payload=raw_response.get("parsed_payload"),
+                error_type=raw_response.get("error_type"),
+                error_message=raw_response.get("error_message"),
+                latency_ms=raw_response.get("latency_ms"),
+                http_status=raw_response.get("http_status"),
+                metadata=raw_response.get("metadata", {}) or {},
+            )
+
+        # 其他情况，全部作为 raw_payload 包起来
+        return ToolResult(
+            call_id=tool_call.call_id,
+            tool_name=tool_call.tool_name,
+            success=True,
+            status="completed",
+            raw_payload=raw_response,
+            parsed_payload=None,
+            error_type=None,
+            error_message=None,
+            latency_ms=None,
+            http_status=None,
+            metadata={},
+        )
+
+    def _tool_result_to_raw_result(
+        self,
+        tool_call: ToolCall,
+        task: PlanTask,
+        tool_result: ToolResult,
+    ) -> RawResult:
+        """
+        Convert ToolResult into RawResult.
+        """
+        source = ResultSource(
+            tool_name=tool_call.tool_name,
+            endpoint_name=tool_call.action,
+            executor_name=self._infer_executor_name(),
+            service_name="gene_data_tools",
+            source_type="api" if tool_result.success else "error",
+            request_url=None,
+            http_method=None,
+            metadata={"related_task_id": task.task_id},
+        )
+
+        records = self._extract_records_from_payload(tool_result.raw_payload)
+
+        raw_result = RawResult(
+            result_id=f"result_{tool_call.call_id}",
+            call_id=tool_call.call_id,
+            task_id=task.task_id,
+            request_id=tool_call.request_id,
+            result_type=task.task_name,
+            status=tool_result.status,
+            success=tool_result.success,
+            source=source,
+            raw_payload=tool_result.raw_payload,
+            records=records,
+            total_count=len(records),
+            latency_ms=tool_result.latency_ms,
+            http_status=tool_result.http_status,
+            error_type=tool_result.error_type,
+            error_message=tool_result.error_message,
+            debug_info={
+                "task_parameters": task.parameters,
+                "tool_parameters": tool_call.parameters,
+            },
+            metadata={
+                "task_name": task.task_name,
+                "action": task.action,
+            },
+        )
+        return raw_result
+
+    def _extract_records_from_payload(self, payload: Any) -> List[RawRecord]:
+        """
+        Convert payload into a list of RawRecord.
+
+        简单规则：
+        - list[dict] -> multiple records
+        - dict with 'items' or 'results' list -> multiple records
+        - dict -> one record
+        - other -> one generic record
+        """
+        records: List[RawRecord] = []
+
+        if payload is None:
+            return records
+
+        if isinstance(payload, dict):
+            if isinstance(payload.get("items"), list):
+                for idx, item in enumerate(payload["items"], start=1):
+                    records.append(
+                        RawRecord(
+                            record_id=f"rec_{idx:03d}",
+                            category="item",
+                            payload=item if isinstance(item, dict) else {"value": item},
+                            score=item.get("score") if isinstance(item, dict) else None,
+                            rank=idx,
+                            metadata={},
+                        )
+                    )
+                return records
+
+            if isinstance(payload.get("results"), list):
+                for idx, item in enumerate(payload["results"], start=1):
+                    records.append(
+                        RawRecord(
+                            record_id=f"rec_{idx:03d}",
+                            category="result",
+                            payload=item if isinstance(item, dict) else {"value": item},
+                            score=item.get("score") if isinstance(item, dict) else None,
+                            rank=idx,
+                            metadata={},
+                        )
+                    )
+                return records
+
+            records.append(
+                RawRecord(
+                    record_id="rec_001",
+                    category="payload",
+                    payload=payload,
+                    score=payload.get("score"),
+                    rank=1,
+                    metadata={},
+                )
+            )
+            return records
+
+        if isinstance(payload, list):
+            for idx, item in enumerate(payload, start=1):
+                records.append(
+                    RawRecord(
+                        record_id=f"rec_{idx:03d}",
+                        category="list_item",
+                        payload=item if isinstance(item, dict) else {"value": item},
+                        score=item.get("score") if isinstance(item, dict) else None,
+                        rank=idx,
+                        metadata={},
+                    )
+                )
+            return records
+
+        records.append(
+            RawRecord(
+                record_id="rec_001",
+                category="value",
+                payload={"value": payload},
+                score=None,
+                rank=1,
+                metadata={},
+            )
+        )
+        return records
+
+    def _infer_executor_name(self) -> Optional[str]:
+        """
+        Infer executor name for provenance.
+        """
+        if self.executor is not None:
+            return self.executor.__class__.__name__
+        if self.registry is not None:
+            return self.registry.__class__.__name__
+        return None
+
+
+# ----------------------------------------------------------------------
+# Local test
+# ----------------------------------------------------------------------
+
+if __name__ == "__main__":
+
+    print("=" * 60)
+    print("ExecuteToolsNode Test")
+    print("=" * 60)
+
+    from AGT.branches.gene_data.schemas.request_schema import GeneDataRequest
+    from AGT.branches.gene_data.schemas.state_schema import GeneDataState
+    from AGT.branches.gene_data.schemas.plan_schema import ExecutionPlan, PlanTask
+
+    class DemoRegistry:
+        """
+        Minimal demo registry for local testing.
+        """
+
+        def execute(self, tool_call: ToolCall, api_client: Any = None) -> Dict[str, Any]:
+            if tool_call.tool_name == "gene_alias_search_tool":
+                return {
+                    "success": True,
+                    "status": "completed",
+                    "raw_payload": {
+                        "items": [
+                            {"alias": "P53", "score": 0.98},
+                            {"alias": "BCC7", "score": 0.95},
+                        ]
+                    },
+                    "http_status": 200,
+                    "metadata": {"demo": True},
+                }
+
+            if tool_call.tool_name == "gene_disease_association_tool":
+                return {
+                    "success": True,
+                    "status": "completed",
+                    "raw_payload": {
+                        "results": [
+                            {
+                                "disease": "breast cancer",
+                                "association_score": 0.91,
+                                "score": 0.91,
+                            }
+                        ]
+                    },
+                    "http_status": 200,
+                    "metadata": {"demo": True},
+                }
+
+            return {
+                "success": False,
+                "status": "failed",
+                "error_type": "UnknownTool",
+                "error_message": f"Unsupported demo tool: {tool_call.tool_name}",
+                "http_status": 400,
+            }
+
+    request = GeneDataRequest(
+        query="查 TP53 的别名和相关疾病",
+        user_id="demo_user",
+        source="local_test",
+    )
+
+    plan = ExecutionPlan(
+        tasks=[
+            PlanTask(
+                task_id="task_001",
+                task_name="gene_alias_search",
+                tool_name="gene_alias_search_tool",
+                action="search_alias",
+                parameters={"gene_symbol": "TP53"},
+                priority=10,
+            ),
+            PlanTask(
+                task_id="task_002",
+                task_name="gene_disease_association_search",
+                tool_name="gene_disease_association_tool",
+                action="search_association",
+                parameters={"gene_symbol": "TP53"},
+                priority=20,
+            ),
+        ],
+        dependencies=[],
+        execution_mode="sequential",
+        status="ready",
+        is_valid=True,
+        confidence=0.95,
+    )
+
+    state = GeneDataState(
+        request=request,
+        branch_name="gene_data",
+        status="plan_built",
+        plan=plan,
+    )
+
+    node = ExecuteToolsNode(
+        config={"debug": True},
+        registry=DemoRegistry(),
+    )
+
+    new_state = node.run(state)
+
+    print("\nState Status:")
+    print(new_state.status)
+
+    print("\nRaw Results Count:")
+    print(len(new_state.raw_results))
+
+    print("\nRaw Result Bundle:")
+    print(new_state.raw_result_bundle.to_dict() if new_state.raw_result_bundle else None)
+
+    print("\nState Meta Tool Batch:")
+    print(new_state.meta.get("tool_batch"))
+==================================================
+FILE: fill_slots_node.py
+==================================================
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+fill_slots_node.py
+
+AGT gene_data branch - Fill Slots Node
+
+职责
+----
+1. 从 state 中读取 request / parsed_query / semantic / plan
+2. 为 plan 中每一个 step 补齐 input_args
+3. 标记每个 step 的 missing_slots / is_ready
+4. 生成 slot_status 摘要
+5. 将更新后的结果写回 state
+
+本节点原则
+----------
+- build_plan_node 负责“要做什么”
+- fill_slots_node 负责“把参数补齐”
+- execute_tools_node 只负责“执行已准备好的步骤”
+
+兼容性
+------
+本文件尽量兼容以下情况：
+- state 是 dict
+- plan 是 dict
+- step 是 dict / dataclass-like / pydantic-like object
+
+推荐约定
+--------
+输入 state 中尽量包含：
+- state["request"]
+- state["parsed_query"]
+- state["semantic"]
+- state["plan"]
+
+输出写回：
+- state["plan"]              # 已补齐 step.input_args / missing_slots / is_ready
+- state["slot_status"]       # 每个 step 的摘要
+- state["errors"]            # 节点级错误
+- state["meta"]["fill_slots_node"]  # 调试信息
+
+作者建议
+--------
+第一版 fill_slots_node 不要过度复杂化。
+先把 gene_name / symbol / alias / query / species / ids 这类基础 slot 规则跑通。
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+from dataclasses import asdict, is_dataclass
+from typing import Any, Dict, List, Optional, Tuple
+
+
+# =========================================================
+# 基础工具函数
+# =========================================================
+
+def _to_dict(obj: Any) -> Any:
+    """
+    尽量把对象转成 dict / primitive，兼容：
+    - dict
+    - dataclass
+    - pydantic(v1/v2)-like
+    - 普通对象
+    """
+    if obj is None:
+        return None
+
+    if isinstance(obj, dict):
+        return obj
+
+    if isinstance(obj, (list, tuple)):
+        return [_to_dict(x) for x in obj]
+
+    if is_dataclass(obj):
+        return asdict(obj)
+
+    if hasattr(obj, "model_dump") and callable(getattr(obj, "model_dump")):
+        try:
+            return obj.model_dump()
+        except Exception:
+            pass
+
+    if hasattr(obj, "dict") and callable(getattr(obj, "dict")):
+        try:
+            return obj.dict()
+        except Exception:
+            pass
+
+    if hasattr(obj, "__dict__"):
+        try:
+            return {
+                k: _to_dict(v)
+                for k, v in vars(obj).items()
+                if not k.startswith("_")
+            }
+        except Exception:
+            pass
+
+    return obj
+
+
+def _safe_get(d: Any, key: str, default: Any = None) -> Any:
+    """从 dict/object 中取值。"""
+    if d is None:
+        return default
+
+    if isinstance(d, dict):
+        return d.get(key, default)
+
+    return getattr(d, key, default)
+
+
+def _safe_set(d: Any, key: str, value: Any) -> None:
+    """向 dict/object 中写值。"""
+    if isinstance(d, dict):
+        d[key] = value
+    else:
+        setattr(d, key, value)
+
+
+def _deepcopy_if_possible(obj: Any) -> Any:
+    try:
+        return copy.deepcopy(obj)
+    except Exception:
+        return obj
+
+
+def _is_empty_value(v: Any) -> bool:
+    """
+    认为以下为空：
+    - None
+    - ""
+    - []
+    - {}
+    """
+    return v is None or v == "" or v == [] or v == {}
+
+
+def _first_non_empty(*values: Any) -> Any:
+    """返回第一个非空值。"""
+    for v in values:
+        if not _is_empty_value(v):
+            return v
+    return None
+
+
+# =========================================================
+# 候选值抽取
+# =========================================================
+
+def _collect_candidate_slots(
+    request: Optional[Dict[str, Any]],
+    parsed_query: Optional[Dict[str, Any]],
+    semantic: Optional[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """
+    将 request / parsed_query / semantic 中可能有用的信息平铺出来，
+    形成一个统一的 candidate slot 池。
+    """
+    request = request or {}
+    parsed_query = parsed_query or {}
+    semantic = semantic or {}
+
+    req_query = request.get("query")
+    req_params = request.get("params") or {}
+    req_filters = request.get("filters") or {}
+
+    pq_slots = parsed_query.get("slots") or {}
+    pq_entities = parsed_query.get("entities") or {}
+    pq_intent = parsed_query.get("intent")
+    pq_text = parsed_query.get("normalized_text") or parsed_query.get("text")
+
+    sem_slots = semantic.get("slots") or {}
+    sem_entities = semantic.get("entities") or {}
+    sem_constraints = semantic.get("constraints") or {}
+
+    candidates: Dict[str, Any] = {}
+
+    # -------- query / text --------
+    candidates["query"] = _first_non_empty(
+        req_query,
+        pq_text,
+        parsed_query.get("query"),
+    )
+    candidates["raw_query"] = _first_non_empty(
+        request.get("raw_query"),
+        request.get("query"),
+    )
+    candidates["intent"] = _first_non_empty(
+        pq_intent,
+        semantic.get("intent"),
+        request.get("intent"),
+    )
+
+    # -------- gene-related --------
+    # 优先从更结构化的位置拿
+    candidates["genename"] = _first_non_empty(
+        pq_slots.get("genename"),
+        pq_slots.get("gene_name"),
+        sem_slots.get("genename"),
+        sem_slots.get("gene_name"),
+        req_params.get("genename"),
+        req_params.get("gene_name"),
+        pq_entities.get("gene"),
+        sem_entities.get("gene"),
+    )
+
+    candidates["symbol"] = _first_non_empty(
+        pq_slots.get("symbol"),
+        sem_slots.get("symbol"),
+        req_params.get("symbol"),
+        pq_entities.get("symbol"),
+        sem_entities.get("symbol"),
+    )
+
+    candidates["alias"] = _first_non_empty(
+        pq_slots.get("alias"),
+        sem_slots.get("alias"),
+        req_params.get("alias"),
+        pq_entities.get("alias"),
+        sem_entities.get("alias"),
+    )
+
+    candidates["gene_id"] = _first_non_empty(
+        pq_slots.get("gene_id"),
+        sem_slots.get("gene_id"),
+        req_params.get("gene_id"),
+        req_params.get("id"),
+        pq_entities.get("gene_id"),
+        sem_entities.get("gene_id"),
+    )
+
+    candidates["ncbi_gene_id"] = _first_non_empty(
+        pq_slots.get("ncbi_gene_id"),
+        sem_slots.get("ncbi_gene_id"),
+        req_params.get("ncbi_gene_id"),
+    )
+
+    candidates["ensembl_id"] = _first_non_empty(
+        pq_slots.get("ensembl_id"),
+        sem_slots.get("ensembl_id"),
+        req_params.get("ensembl_id"),
+    )
+
+    candidates["species"] = _first_non_empty(
+        pq_slots.get("species"),
+        sem_slots.get("species"),
+        req_params.get("species"),
+        req_filters.get("species"),
+        sem_constraints.get("species"),
+    )
+
+    candidates["organism"] = _first_non_empty(
+        pq_slots.get("organism"),
+        sem_slots.get("organism"),
+        req_params.get("organism"),
+        req_filters.get("organism"),
+    )
+
+    # -------- common control --------
+    candidates["page"] = _first_non_empty(
+        req_params.get("page"),
+        request.get("page"),
+    )
+    candidates["page_size"] = _first_non_empty(
+        req_params.get("page_size"),
+        req_params.get("limit"),
+        request.get("page_size"),
+        request.get("limit"),
+    )
+    candidates["limit"] = _first_non_empty(
+        req_params.get("limit"),
+        req_params.get("page_size"),
+        request.get("limit"),
+    )
+    candidates["top_k"] = _first_non_empty(
+        req_params.get("top_k"),
+        sem_constraints.get("top_k"),
+    )
+    candidates["source"] = _first_non_empty(
+        req_params.get("source"),
+        req_filters.get("source"),
+        sem_constraints.get("source"),
+    )
+
+    # -------- fallback text-to-gene --------
+    # 若结构化基因信息为空，尝试用 query 兜底给 genename
+    if _is_empty_value(candidates["genename"]) and not _is_empty_value(candidates["query"]):
+        candidates["genename"] = candidates["query"]
+
+    return candidates
+
+
+# =========================================================
+# slot 映射规则
+# =========================================================
+
+def _normalize_slot_name(slot_name: str) -> str:
+    """统一 slot 名称，降低不同 schema 命名差异带来的影响。"""
+    s = (slot_name or "").strip().lower()
+
+    alias_map = {
+        "gene_name": "genename",
+        "gene": "genename",
+        "name": "genename",
+
+        "gene_symbol": "symbol",
+        "symbol_name": "symbol",
+
+        "gene_alias": "alias",
+        "synonym": "alias",
+        "synonyms": "alias",
+
+        "id": "gene_id",
+        "gid": "gene_id",
+
+        "organism_name": "organism",
+        "taxon": "species",
+        "species_name": "species",
+
+        "q": "query",
+        "keyword": "query",
+        "text": "query",
+    }
+
+    return alias_map.get(s, s)
+
+
+def _resolve_slot_value(slot_name: str, candidates: Dict[str, Any]) -> Any:
+    """
+    根据 slot_name 从 candidates 中取值。
+    """
+    slot_name = _normalize_slot_name(slot_name)
+
+    # 先直接命中
+    if slot_name in candidates and not _is_empty_value(candidates[slot_name]):
+        return candidates[slot_name]
+
+    # 再做一些回退策略
+    fallback_map = {
+        "genename": ["symbol", "alias", "query"],
+        "symbol": ["genename", "alias", "query"],
+        "alias": ["genename", "symbol"],
+        "gene_id": ["ncbi_gene_id", "ensembl_id"],
+        "species": ["organism"],
+        "organism": ["species"],
+        "query": ["genename", "symbol", "alias"],
+        "limit": ["page_size", "top_k"],
+        "page_size": ["limit", "top_k"],
+    }
+
+    for alt in fallback_map.get(slot_name, []):
+        v = candidates.get(alt)
+        if not _is_empty_value(v):
+            return v
+
+    return None
+
+
+def _infer_required_slots_from_tool_name(tool_name: str) -> List[str]:
+    """
+    如果 plan step 中没有明确 required_slots，则根据 tool_name 猜一个保守版。
+    这只是 fallback，不建议长期依赖。
+    """
+    name = (tool_name or "").lower()
+
+    if "obscure" in name and "search" in name:
+        return ["genename"]
+    if "alias" in name and "search" in name:
+        return ["alias"]
+    if "symbol" in name and "search" in name:
+        return ["symbol"]
+    if "id" in name and "search" in name:
+        return ["gene_id"]
+    if "detail" in name or "info" in name:
+        return ["genename"]
+    if "search" in name:
+        return ["query"]
+
+    return []
+
+
+# =========================================================
+# 单个 step 填充
+# =========================================================
+
+def _extract_step_dict(step: Any) -> Dict[str, Any]:
+    """把 step 转成 dict 便于处理。"""
+    if isinstance(step, dict):
+        return step
+    return _to_dict(step) or {}
+
+
+def _fill_single_step(
+    step: Any,
+    candidates: Dict[str, Any],
+) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+    """
+    为单个 plan step 填充 input_args，并返回：
+    - updated_step
+    - slot_status
+    """
+    step_dict = _extract_step_dict(step)
+
+    step_id = step_dict.get("step_id") or step_dict.get("id") or "unknown_step"
+    tool_name = step_dict.get("tool_name") or step_dict.get("tool") or ""
+    required_slots = step_dict.get("required_slots")
+    optional_slots = step_dict.get("optional_slots") or []
+    existing_args = step_dict.get("input_args") or {}
+
+    if required_slots is None:
+        required_slots = _infer_required_slots_from_tool_name(tool_name)
+
+    required_slots = [_normalize_slot_name(x) for x in required_slots]
+    optional_slots = [_normalize_slot_name(x) for x in optional_slots]
+
+    merged_args: Dict[str, Any] = dict(existing_args)
+    missing_slots: List[str] = []
+    resolved_from: Dict[str, str] = {}
+
+    # 先填 required
+    for slot in required_slots:
+        if not _is_empty_value(merged_args.get(slot)):
+            resolved_from[slot] = "existing_args"
+            continue
+
+        value = _resolve_slot_value(slot, candidates)
+        if _is_empty_value(value):
+            missing_slots.append(slot)
+        else:
+            merged_args[slot] = value
+            resolved_from[slot] = "candidates"
+
+    # 再填 optional
+    for slot in optional_slots:
+        if not _is_empty_value(merged_args.get(slot)):
+            resolved_from[slot] = resolved_from.get(slot, "existing_args")
+            continue
+
+        value = _resolve_slot_value(slot, candidates)
+        if not _is_empty_value(value):
+            merged_args[slot] = value
+            resolved_from[slot] = "candidates"
+
+    is_ready = len(missing_slots) == 0
+
+    updated_step = dict(step_dict)
+    updated_step["required_slots"] = required_slots
+    updated_step["optional_slots"] = optional_slots
+    updated_step["input_args"] = merged_args
+    updated_step["missing_slots"] = missing_slots
+    updated_step["is_ready"] = is_ready
+
+    slot_status = {
+        "step_id": step_id,
+        "tool_name": tool_name,
+        "required_slots": required_slots,
+        "optional_slots": optional_slots,
+        "filled_args": merged_args,
+        "missing_slots": missing_slots,
+        "is_ready": is_ready,
+        "resolved_from": resolved_from,
+    }
+
+    return updated_step, slot_status
+
+
+# =========================================================
+# plan 层处理
+# =========================================================
+
+def _extract_plan_steps(plan: Dict[str, Any]) -> List[Any]:
+    """
+    从 plan 中抽取 steps。
+    兼容：
+    - plan["steps"]
+    - plan["plan_steps"]
+    """
+    steps = plan.get("steps")
+    if steps is None:
+        steps = plan.get("plan_steps")
+    if steps is None:
+        steps = []
+    return steps
+
+
+def _write_plan_steps(plan: Dict[str, Any], steps: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """
+    把更新后的 steps 写回 plan。
+    默认写到 steps；若原来使用 plan_steps，也同步兼容。
+    """
+    new_plan = dict(plan)
+    if "steps" in new_plan or "plan_steps" not in new_plan:
+        new_plan["steps"] = steps
+    if "plan_steps" in new_plan:
+        new_plan["plan_steps"] = steps
+    return new_plan
+
+
+# =========================================================
+# 对外主函数
+# =========================================================
+
+def fill_slots_node(state: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Fill slots node 主入口。
+
+    Parameters
+    ----------
+    state : Dict[str, Any]
+        AGT state
+
+    Returns
+    -------
+    Dict[str, Any]
+        updated state
+    """
+    if state is None:
+        raise ValueError("fill_slots_node received None state")
+
+    new_state = _deepcopy_if_possible(state)
+
+    # 初始化一些标准字段
+    if "errors" not in new_state or new_state["errors"] is None:
+        new_state["errors"] = []
+    if "meta" not in new_state or new_state["meta"] is None:
+        new_state["meta"] = {}
+
+    request = _to_dict(new_state.get("request")) or {}
+    parsed_query = _to_dict(new_state.get("parsed_query")) or {}
+    semantic = _to_dict(new_state.get("semantic")) or {}
+    plan = _to_dict(new_state.get("plan")) or {}
+
+    node_meta: Dict[str, Any] = {
+        "node": "fill_slots_node",
+        "ok": True,
+        "num_steps": 0,
+        "num_ready_steps": 0,
+        "num_unready_steps": 0,
+        "candidate_keys": [],
+    }
+
+    try:
+        candidates = _collect_candidate_slots(
+            request=request,
+            parsed_query=parsed_query,
+            semantic=semantic,
+        )
+        node_meta["candidate_keys"] = sorted(list(candidates.keys()))
+
+        steps = _extract_plan_steps(plan)
+        updated_steps: List[Dict[str, Any]] = []
+        slot_status_list: List[Dict[str, Any]] = []
+
+        for step in steps:
+            updated_step, slot_status = _fill_single_step(step, candidates)
+            updated_steps.append(updated_step)
+            slot_status_list.append(slot_status)
+
+        new_plan = _write_plan_steps(plan, updated_steps)
+
+        num_ready = sum(1 for x in slot_status_list if x.get("is_ready") is True)
+        num_total = len(slot_status_list)
+
+        node_meta["num_steps"] = num_total
+        node_meta["num_ready_steps"] = num_ready
+        node_meta["num_unready_steps"] = num_total - num_ready
+
+        new_state["plan"] = new_plan
+        new_state["slot_status"] = slot_status_list
+        new_state["meta"]["fill_slots_node"] = node_meta
+
+        return new_state
+
+    except Exception as e:
+        node_meta["ok"] = False
+        node_meta["error"] = f"{type(e).__name__}: {str(e)}"
+        new_state["errors"].append(
+            {
+                "node": "fill_slots_node",
+                "type": type(e).__name__,
+                "message": str(e),
+            }
+        )
+        new_state["meta"]["fill_slots_node"] = node_meta
+        return new_state
+
+
+# =========================================================
+# 命令行调试 / 单测入口
+# =========================================================
+
+if __name__ == "__main__":
+    demo_state = {
+        "request": {
+            "query": "TP53",
+            "params": {
+                "limit": 5
+            },
+            "filters": {
+                "species": "human"
+            }
+        },
+        "parsed_query": {
+            "intent": "gene_search",
+            "normalized_text": "TP53",
+            "slots": {
+                "genename": "TP53"
+            },
+            "entities": {}
+        },
+        "semantic": {
+            "intent": "gene_lookup",
+            "slots": {},
+            "constraints": {
+                "top_k": 10
+            }
+        },
+        "plan": {
+            "steps": [
+                {
+                    "step_id": "step_1",
+                    "tool_name": "gene_obscure_search",
+                    "required_slots": ["genename"],
+                    "optional_slots": ["species", "limit"],
+                    "input_args": {}
+                },
+                {
+                    "step_id": "step_2",
+                    "tool_name": "gene_alias_search",
+                    "required_slots": ["alias"],
+                    "optional_slots": ["species"],
+                    "input_args": {}
+                },
+                {
+                    "step_id": "step_3",
+                    "tool_name": "gene_general_search",
+                    "required_slots": ["query"],
+                    "optional_slots": ["limit"],
+                    "input_args": {}
+                }
+            ]
+        }
+    }
+
+    result = fill_slots_node(demo_state)
+
+    print("=" * 80)
+    print("FILL SLOTS NODE DEMO RESULT")
+    print("=" * 80)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+==================================================
+FILE: __init__.py
+==================================================
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+AGT gene_data branch - nodes package
+"""
+
+from .receive_request_node import ReceiveRequestNode
+from .parse_query_node import ParseQueryNode
+from .build_plan_node import BuildPlanNode
+from .fill_slots_node import FillSlotsNode
+from .execute_tools_node import ExecuteToolsNode
+from .normalize_results_node import NormalizeResultsNode
+from .assemble_output_node import AssembleOutputNode
+
+__all__ = [
+    "ReceiveRequestNode",
+    "ParseQueryNode",
+    "BuildPlanNode",
+    "FillSlotsNode",
+    "ExecuteToolsNode",
+    "NormalizeResultsNode",
+    "AssembleOutputNode",
+]
+==================================================
+FILE: normalize_results_node.py
+==================================================
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+AGT Gene Data Normalize Results Node
+
+normalize_results_node.py
+
+职责：
+1. 读取 state.raw_results / state.raw_result_bundle
+2. 对原始结果进行轻量标准化
+3. 输出统一 normalized_results 到 state
+4. 为 assemble_output_node 提供标准输入
+
+当前版本：
+- 先做规则式最小标准化
+- 不强依赖 normalize/ 目录中的细分 normalizer
+- 后续可替换为更复杂的 normalizer pipeline
+"""
+
+from __future__ import annotations
+
+from typing import Any, Dict, List, Optional
+
+from AGT.branches.gene_data.schemas.state_schema import GeneDataState
+from AGT.branches.gene_data.schemas.raw_result_schema import RawResult
+
+
+class NormalizeResultsNode:
+    """
+    Normalize raw tool results into a unified intermediate representation.
+    """
+
+    def __init__(self, config: Optional[Dict[str, Any]] = None) -> None:
+        self.config = config or {}
+
+    # ------------------------------------------------------------------
+    # Public API
+    # ------------------------------------------------------------------
+
+    def run(self, state: GeneDataState) -> GeneDataState:
+        """
+        Execute normalize_results node.
+        """
+        self._validate_state(state)
+
+        normalized_results: List[Dict[str, Any]] = []
+
+        for raw_result in state.raw_results:
+            normalized_item = self._normalize_one_raw_result(raw_result)
+            normalized_results.append(normalized_item)
+
+        state.normalized_results = normalized_results
+        state.status = "results_normalized"
+
+        return state
+
+    def invoke(self, state: GeneDataState) -> GeneDataState:
+        """
+        Alias of run().
+        """
+        return self.run(state)
+
+    # ------------------------------------------------------------------
+    # Validation
+    # ------------------------------------------------------------------
+
+    def _validate_state(self, state: Any) -> None:
+        """
+        Validate state object.
+        """
+        if state is None:
+            raise ValueError("NormalizeResultsNode received empty state.")
+
+        if not isinstance(state, GeneDataState):
+            raise TypeError(
+                f"NormalizeResultsNode expects GeneDataState, got {type(state).__name__}."
+            )
+
+        if state.raw_results is None:
+            raise ValueError("GeneDataState.raw_results cannot be None.")
+
+    # ------------------------------------------------------------------
+    # Core normalization
+    # ------------------------------------------------------------------
+
+    def _normalize_one_raw_result(self, raw_result: RawResult) -> Dict[str, Any]:
+        """
+        Normalize one RawResult into a dict-friendly unified structure.
+        """
+        result_type = raw_result.result_type or "generic"
+        normalizer = self._select_normalizer(result_type)
+        return normalizer(raw_result)
+
+    def _select_normalizer(self, result_type: str):
+        """
+        Select normalization function by raw result type.
+        """
+        mapping = {
+            "gene_alias_search": self._normalize_alias_result,
+            "gene_disease_association_search": self._normalize_association_result,
+            "gene_evidence_search": self._normalize_evidence_result,
+            "generic_gene_search": self._normalize_generic_result,
+        }
+        return mapping.get(result_type, self._normalize_generic_result)
+
+    # ------------------------------------------------------------------
+    # Specialized normalizers
+    # ------------------------------------------------------------------
+
+    def _normalize_alias_result(self, raw_result: RawResult) -> Dict[str, Any]:
+        """
+        Normalize alias search result.
+        """
+        gene_symbol = self._extract_gene_symbol(raw_result)
+        aliases: List[Dict[str, Any]] = []
+
+        for idx, record in enumerate(raw_result.records, start=1):
+            payload = record.payload or {}
+
+            alias_value = None
+            if isinstance(payload, dict):
+                alias_value = (
+                    payload.get("alias")
+                    or payload.get("name")
+                    or payload.get("symbol")
+                    or payload.get("value")
+                )
+
+            aliases.append(
+                {
+                    "alias": alias_value,
+                    "score": record.score,
+                    "rank": record.rank if record.rank is not None else idx,
+                }
+            )
+
+        return {
+            "category": "gene_alias",
+            "result_type": raw_result.result_type,
+            "task_id": raw_result.task_id,
+            "result_id": raw_result.result_id,
+            "success": raw_result.success,
+            "gene_symbol": gene_symbol,
+            "aliases": aliases,
+            "count": len(aliases),
+            "source": self._build_source_block(raw_result),
+            "error": self._build_error_block(raw_result),
+            "metadata": raw_result.metadata or {},
+        }
+
+    def _normalize_association_result(self, raw_result: RawResult) -> Dict[str, Any]:
+        """
+        Normalize disease association search result.
+        """
+        gene_symbol = self._extract_gene_symbol(raw_result)
+        associations: List[Dict[str, Any]] = []
+
+        for idx, record in enumerate(raw_result.records, start=1):
+            payload = record.payload or {}
+
+            disease_name = None
+            association_score = None
+
+            if isinstance(payload, dict):
+                disease_name = (
+                    payload.get("disease")
+                    or payload.get("disease_name")
+                    or payload.get("name")
+                )
+                association_score = (
+                    payload.get("association_score")
+                    or payload.get("score")
+                )
+
+            associations.append(
+                {
+                    "disease_name": disease_name,
+                    "association_score": association_score,
+                    "rank": record.rank if record.rank is not None else idx,
+                }
+            )
+
+        return {
+            "category": "disease_association",
+            "result_type": raw_result.result_type,
+            "task_id": raw_result.task_id,
+            "result_id": raw_result.result_id,
+            "success": raw_result.success,
+            "gene_symbol": gene_symbol,
+            "associations": associations,
+            "count": len(associations),
+            "source": self._build_source_block(raw_result),
+            "error": self._build_error_block(raw_result),
+            "metadata": raw_result.metadata or {},
+        }
+
+    def _normalize_evidence_result(self, raw_result: RawResult) -> Dict[str, Any]:
+        """
+        Normalize evidence search result.
+        """
+        evidence_items: List[Dict[str, Any]] = []
+
+        for idx, record in enumerate(raw_result.records, start=1):
+            payload = record.payload or {}
+
+            title = None
+            snippet = None
+            score = record.score
+
+            if isinstance(payload, dict):
+                title = payload.get("title")
+                snippet = payload.get("snippet") or payload.get("abstract")
+                score = payload.get("score", score)
+
+            evidence_items.append(
+                {
+                    "title": title,
+                    "snippet": snippet,
+                    "score": score,
+                    "rank": record.rank if record.rank is not None else idx,
+                }
+            )
+
+        return {
+            "category": "evidence",
+            "result_type": raw_result.result_type,
+            "task_id": raw_result.task_id,
+            "result_id": raw_result.result_id,
+            "success": raw_result.success,
+            "evidence_items": evidence_items,
+            "count": len(evidence_items),
+            "source": self._build_source_block(raw_result),
+            "error": self._build_error_block(raw_result),
+            "metadata": raw_result.metadata or {},
+        }
+
+    def _normalize_generic_result(self, raw_result: RawResult) -> Dict[str, Any]:
+        """
+        Generic fallback normalizer.
+        """
+        items: List[Dict[str, Any]] = []
+
+        for idx, record in enumerate(raw_result.records, start=1):
+            items.append(
+                {
+                    "payload": record.payload,
+                    "score": record.score,
+                    "rank": record.rank if record.rank is not None else idx,
+                }
+            )
+
+        return {
+            "category": "generic",
+            "result_type": raw_result.result_type,
+            "task_id": raw_result.task_id,
+            "result_id": raw_result.result_id,
+            "success": raw_result.success,
+            "items": items,
+            "count": len(items),
+            "source": self._build_source_block(raw_result),
+            "error": self._build_error_block(raw_result),
+            "metadata": raw_result.metadata or {},
+        }
+
+    # ------------------------------------------------------------------
+    # Helpers
+    # ------------------------------------------------------------------
+
+    def _extract_gene_symbol(self, raw_result: RawResult) -> Optional[str]:
+        """
+        Try extracting gene symbol from debug_info / metadata.
+        """
+        debug_info = raw_result.debug_info or {}
+
+        if isinstance(debug_info, dict):
+            task_params = debug_info.get("task_parameters") or {}
+            tool_params = debug_info.get("tool_parameters") or {}
+
+            if isinstance(task_params, dict) and task_params.get("gene_symbol"):
+                return task_params.get("gene_symbol")
+
+            if isinstance(tool_params, dict) and tool_params.get("gene_symbol"):
+                return tool_params.get("gene_symbol")
+
+        metadata = raw_result.metadata or {}
+        if isinstance(metadata, dict) and metadata.get("gene_symbol"):
+            return metadata.get("gene_symbol")
+
+        return None
+
+    def _build_source_block(self, raw_result: RawResult) -> Dict[str, Any]:
+        """
+        Build source block for normalized result.
+        """
+        if raw_result.source is None:
+            return {}
+
+        return {
+            "tool_name": raw_result.source.tool_name,
+            "endpoint_name": raw_result.source.endpoint_name,
+            "executor_name": raw_result.source.executor_name,
+            "service_name": raw_result.source.service_name,
+            "source_type": raw_result.source.source_type,
+            "http_status": raw_result.http_status,
+            "latency_ms": raw_result.latency_ms,
+        }
+
+    def _build_error_block(self, raw_result: RawResult) -> Optional[Dict[str, Any]]:
+        """
+        Build error block if result failed.
+        """
+        if raw_result.success:
+            return None
+
+        return {
+            "error_type": raw_result.error_type,
+            "error_message": raw_result.error_message,
+            "status": raw_result.status,
+        }
+
+
+# ----------------------------------------------------------------------
+# Local test
+# ----------------------------------------------------------------------
+
+if __name__ == "__main__":
+
+    print("=" * 60)
+    print("NormalizeResultsNode Test")
+    print("=" * 60)
+
+    from AGT.branches.gene_data.schemas.request_schema import GeneDataRequest
+    from AGT.branches.gene_data.schemas.state_schema import GeneDataState
+    from AGT.branches.gene_data.schemas.raw_result_schema import (
+        ResultSource,
+        RawRecord,
+        RawResult,
+    )
+
+    request = GeneDataRequest(
+        query="查 TP53 的别名和相关疾病",
+        user_id="demo_user",
+        source="local_test",
+    )
+
+    alias_result = RawResult(
+        result_id="result_001",
+        call_id="call_001",
+        task_id="task_001",
+        request_id=request.request_id,
+        result_type="gene_alias_search",
+        status="completed",
+        success=True,
+        source=ResultSource(
+            tool_name="gene_alias_search_tool",
+            endpoint_name="search_alias",
+            executor_name="DemoRegistry",
+            service_name="gene_data_tools",
+            source_type="api",
+        ),
+        raw_payload={"items": [{"alias": "P53"}, {"alias": "BCC7"}]},
+        records=[
+            RawRecord(
+                record_id="rec_001",
+                category="alias",
+                payload={"alias": "P53"},
+                score=0.98,
+                rank=1,
+            ),
+            RawRecord(
+                record_id="rec_002",
+                category="alias",
+                payload={"alias": "BCC7"},
+                score=0.95,
+                rank=2,
+            ),
+        ],
+        total_count=2,
+        latency_ms=120.5,
+        http_status=200,
+        debug_info={
+            "task_parameters": {"gene_symbol": "TP53"},
+            "tool_parameters": {"gene_symbol": "TP53"},
+        },
+        metadata={"task_name": "gene_alias_search"},
+    )
+
+    association_result = RawResult(
+        result_id="result_002",
+        call_id="call_002",
+        task_id="task_002",
+        request_id=request.request_id,
+        result_type="gene_disease_association_search",
+        status="completed",
+        success=True,
+        source=ResultSource(
+            tool_name="gene_disease_association_tool",
+            endpoint_name="search_association",
+            executor_name="DemoRegistry",
+            service_name="gene_data_tools",
+            source_type="api",
+        ),
+        raw_payload={"results": [{"disease": "breast cancer", "association_score": 0.91}]},
+        records=[
+            RawRecord(
+                record_id="rec_001",
+                category="association",
+                payload={"disease": "breast cancer", "association_score": 0.91},
+                score=0.91,
+                rank=1,
+            )
+        ],
+        total_count=1,
+        latency_ms=135.7,
+        http_status=200,
+        debug_info={
+            "task_parameters": {"gene_symbol": "TP53"},
+            "tool_parameters": {"gene_symbol": "TP53"},
+        },
+        metadata={"task_name": "gene_disease_association_search"},
+    )
+
+    state = GeneDataState(
+        request=request,
+        branch_name="gene_data",
+        status="tools_executed",
+        raw_results=[alias_result, association_result],
+    )
+
+    node = NormalizeResultsNode(config={"debug": True})
+    new_state = node.run(state)
+
+    print("\nState Status:")
+    print(new_state.status)
+
+    print("\nNormalized Results:")
+    for item in new_state.normalized_results:
+        print(item)
+==================================================
+FILE: parse_query_node.py
+==================================================
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+AGT Gene Data Parse Query Node
+
+parse_query_node.py
+
+职责：
+1. 从 state.request.query 中提取基础结构化信息
+2. 识别 entities / intents / constraints
+3. 生成 ParsedQuery 和 QueryUnit
+4. 将结果写回 state.parsed_query
+
+当前版本：
+- 先采用规则式最小解析
+- 不强依赖 LLM
+- 为后续 prompt / LLM 增强预留接口
+"""
+
+from __future__ import annotations
+
+import re
+from typing import Any, Dict, List, Optional, Tuple
+
+from AGT.branches.gene_data.schemas.state_schema import GeneDataState
+from AGT.branches.gene_data.schemas.parsed_query_schema import ParsedQuery, QueryUnit
+
+
+class ParseQueryNode:
+    """
+    Parse user query into a structured ParsedQuery object.
+    """
+
+    def __init__(
+        self,
+        config: Optional[Dict[str, Any]] = None,
+        llm_client: Optional[Any] = None,
+        prompt_runner: Optional[Any] = None,
+    ) -> None:
+        self.config = config or {}
+        self.llm_client = llm_client
+        self.prompt_runner = prompt_runner
+
+    # ------------------------------------------------------------------
+    # Public API
+    # ------------------------------------------------------------------
+
+    def run(self, state: GeneDataState) -> GeneDataState:
+        """
+        Execute parse_query node.
+        """
+        self._validate_state(state)
+
+        raw_query = state.request.query.strip()
+
+        entities = self._extract_entities(raw_query)
+        intents = self._detect_intents(raw_query)
+        constraints = self._extract_constraints(raw_query)
+
+        query_units = self._build_query_units(
+            entities=entities,
+            intents=intents,
+            constraints=constraints,
+        )
+
+        parsed_query = ParsedQuery(
+            raw_query=raw_query,
+            entities=entities,
+            intents=intents,
+            query_units=query_units,
+            constraints=constraints,
+            semantic_tags=self._build_semantic_tags(
+                entities=entities,
+                intents=intents,
+                constraints=constraints,
+            ),
+            needs_disambiguation=self._needs_disambiguation(entities, intents),
+            confidence=self._estimate_confidence(
+                entities=entities,
+                intents=intents,
+                query_units=query_units,
+            ),
+            metadata={
+                "parser": "rule_based_v1",
+                "entity_count": len(entities),
+                "intent_count": len(intents),
+                "query_unit_count": len(query_units),
+            },
+        )
+
+        state.parsed_query = parsed_query
+        state.status = "query_parsed"
+
+        return state
+
+    def invoke(self, state: GeneDataState) -> GeneDataState:
+        """
+        Alias of run().
+        """
+        return self.run(state)
+
+    # ------------------------------------------------------------------
+    # Validation
+    # ------------------------------------------------------------------
+
+    def _validate_state(self, state: Any) -> None:
+        """
+        Validate state object.
+        """
+        if state is None:
+            raise ValueError("ParseQueryNode received empty state.")
+
+        if not isinstance(state, GeneDataState):
+            raise TypeError(
+                f"ParseQueryNode expects GeneDataState, got {type(state).__name__}."
+            )
+
+        if state.request is None:
+            raise ValueError("GeneDataState.request cannot be None.")
+
+        if not state.request.query or not state.request.query.strip():
+            raise ValueError("GeneDataState.request.query cannot be empty.")
+
+    # ------------------------------------------------------------------
+    # Core Parsing Logic
+    # ------------------------------------------------------------------
+
+    def _extract_entities(self, query: str) -> List[str]:
+        """
+        Extract likely gene-like entities from query.
+
+        当前版本是轻量规则：
+        - 优先识别连续的大写字母数字短串，例如 TP53 / BRCA1 / EGFR
+        - 支持简单多实体句式
+        """
+        candidates = re.findall(r"\b[A-Z][A-Z0-9\-]{1,15}\b", query)
+
+        # 去重但保留顺序
+        seen = set()
+        entities: List[str] = []
+        for item in candidates:
+            if item not in seen:
+                seen.add(item)
+                entities.append(item)
+
+        return entities
+
+    def _detect_intents(self, query: str) -> List[str]:
+        """
+        Detect query intents from raw text.
+        """
+        q = query.lower()
+        intents: List[str] = []
+
+        intent_rules: List[Tuple[str, List[str]]] = [
+            (
+                "alias_search",
+                ["别名", "alias", "aliases", "symbol", "同义名"],
+            ),
+            (
+                "disease_association",
+                ["疾病", "disease", "association", "相关疾病", "关联疾病", "致病"],
+            ),
+            (
+                "evidence_search",
+                ["证据", "evidence", "文献", "paper", "reference", "出处"],
+            ),
+            (
+                "gene_search",
+                ["gene", "基因", "查", "search", "查询"],
+            ),
+        ]
+
+        for intent_name, keywords in intent_rules:
+            for keyword in keywords:
+                if keyword.lower() in q:
+                    intents.append(intent_name)
+                    break
+
+        # 默认兜底：如果没识别到，就当作 gene_search
+        if not intents:
+            intents.append("gene_search")
+
+        # 去重保序
+        unique_intents: List[str] = []
+        seen = set()
+        for intent in intents:
+            if intent not in seen:
+                seen.add(intent)
+                unique_intents.append(intent)
+
+        return unique_intents
+
+    def _extract_constraints(self, query: str) -> Dict[str, Any]:
+        """
+        Extract simple constraints from query.
+
+        当前版本只做轻量规则抽取：
+        - focus/重点看某个疾病
+        - species/human
+        """
+        constraints: Dict[str, Any] = {}
+
+        # 示例：重点看乳腺癌 / 重点看 breast cancer
+        disease_focus_patterns = [
+            r"重点看(.+)",
+            r"重点关注(.+)",
+            r"聚焦(.+)",
+            r"focus on (.+)",
+        ]
+        for pattern in disease_focus_patterns:
+            match = re.search(pattern, query, flags=re.IGNORECASE)
+            if match:
+                value = match.group(1).strip(" ，。,.;；")
+                if value:
+                    constraints["focus"] = value
+                    break
+
+        if "human" in query.lower() or "人类" in query:
+            constraints["species"] = "human"
+
+        return constraints
+
+    def _build_query_units(
+        self,
+        entities: List[str],
+        intents: List[str],
+        constraints: Dict[str, Any],
+    ) -> List[QueryUnit]:
+        """
+        Build atomic query units from entities × intents.
+        """
+        query_units: List[QueryUnit] = []
+
+        if not entities:
+            # 没抓到实体时，保留一个弱 query unit，后续可走补槽 / 歧义分流
+            for intent in intents:
+                query_units.append(
+                    QueryUnit(
+                        entity_text="",
+                        intent=intent,
+                        entity_type=None,
+                        normalized_entity=None,
+                        constraints=constraints.copy(),
+                        metadata={"unit_type": "intent_only"},
+                    )
+                )
+            return query_units
+
+        for entity in entities:
+            for intent in intents:
+                query_units.append(
+                    QueryUnit(
+                        entity_text=entity,
+                        intent=intent,
+                        entity_type="gene",
+                        normalized_entity=entity,
+                        constraints=constraints.copy(),
+                        metadata={"unit_type": "entity_intent_pair"},
+                    )
+                )
+
+        return query_units
+
+    def _build_semantic_tags(
+        self,
+        entities: List[str],
+        intents: List[str],
+        constraints: Dict[str, Any],
+    ) -> List[str]:
+        """
+        Build high-level semantic tags.
+        """
+        tags: List[str] = ["gene_query"]
+
+        if len(entities) > 1:
+            tags.append("multi_entity")
+
+        if len(intents) > 1:
+            tags.append("multi_intent")
+
+        if constraints:
+            tags.append("has_constraints")
+
+        if not entities:
+            tags.append("entity_missing")
+
+        return tags
+
+    def _needs_disambiguation(self, entities: List[str], intents: List[str]) -> bool:
+        """
+        Decide whether disambiguation is needed.
+        """
+        # 当前最小逻辑：
+        # 没识别出实体，但 query 又不是纯空意图时，后续可能需要补槽/歧义处理
+        if not entities and len(intents) > 0:
+            return True
+        return False
+
+    def _estimate_confidence(
+        self,
+        entities: List[str],
+        intents: List[str],
+        query_units: List[QueryUnit],
+    ) -> float:
+        """
+        Estimate simple parser confidence.
+        """
+        if entities and intents and query_units:
+            return 0.92
+        if intents and query_units:
+            return 0.75
+        return 0.50
+
+
+# ----------------------------------------------------------------------
+# Local test
+# ----------------------------------------------------------------------
+
+if __name__ == "__main__":
+
+    print("=" * 60)
+    print("ParseQueryNode Test")
+    print("=" * 60)
+
+    from AGT.branches.gene_data.schemas.request_schema import GeneDataRequest
+    from AGT.branches.gene_data.schemas.state_schema import GeneDataState
+
+    request = GeneDataRequest(
+        query="查 TP53 和 BRCA1 的别名及相关疾病，重点看乳腺癌",
+        user_id="demo_user",
+        source="local_test",
+    )
+
+    state = GeneDataState(
+        request=request,
+        branch_name="gene_data",
+        status="request_received",
+    )
+
+    node = ParseQueryNode(config={"debug": True})
+    new_state = node.run(state)
+
+    print("\nParsed Query Object:")
+    print(new_state.parsed_query)
+
+    print("\nParsed Query Dict:")
+    print(new_state.parsed_query.to_dict() if new_state.parsed_query else None)
+
+    print("\nState Status:")
+    print(new_state.status)
+==================================================
+FILE: receive_request_node.py
+==================================================
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+"""
+AGT Gene Data Receive Request Node
+
+receive_request_node.py
+
+职责：
+1. 接收 runtime 传入的 GeneDataState
+2. 对 request 做基础校验
+3. 对 query 做轻量清洗
+4. 初始化 state 中的一些基础字段
+5. 为后续 parse_query_node 做准备
+
+说明：
+- 本节点不负责复杂语义解析
+- 本节点不负责 planner / tool 调用
+- 只做“接收请求 + 基础标准化”
+"""
+
+from __future__ import annotations
+
+import re
+import time
+from typing import Any, Dict, Optional
+
+from AGT.branches.gene_data.schemas.request_schema import GeneDataRequest
+from AGT.branches.gene_data.schemas.state_schema import GeneDataState
+
+
+class ReceiveRequestNode:
+    """
+    First node of gene_data pipeline.
+    """
+
+    def __init__(self, config: Optional[Dict[str, Any]] = None) -> None:
+        self.config = config or {}
+
+    # ------------------------------------------------------------------
+    # Public API
+    # ------------------------------------------------------------------
+
+    def run(self, state: GeneDataState) -> GeneDataState:
+        """
+        Execute receive_request node.
+        """
+        self._validate_state(state)
+        self._validate_request(state.request)
+
+        cleaned_query = self._clean_query(state.request.query)
+        state.request.query = cleaned_query
+
+        # 基础 meta 初始化
+        state.meta.setdefault("request_received", True)
+        state.meta.setdefault("request_received_at", time.time())
+        state.meta.setdefault("original_query", cleaned_query)
+
+        # 标记当前阶段完成
+        state.status = "request_received"
+
+        return state
+
+    def invoke(self, state: GeneDataState) -> GeneDataState:
+        """
+        Alias of run().
+        """
+        return self.run(state)
+
+    # ------------------------------------------------------------------
+    # Internal helpers
+    # ------------------------------------------------------------------
+
+    def _validate_state(self, state: Any) -> None:
+        """
+        Validate state object.
+        """
+        if state is None:
+            raise ValueError("ReceiveRequestNode received empty state.")
+
+        if not isinstance(state, GeneDataState):
+            raise TypeError(
+                f"ReceiveRequestNode expects GeneDataState, got {type(state).__name__}."
+            )
+
+    def _validate_request(self, request: Any) -> None:
+        """
+        Validate request object inside state.
+        """
+        if request is None:
+            raise ValueError("GeneDataState.request cannot be None.")
+
+        if not isinstance(request, GeneDataRequest):
+            raise TypeError(
+                f"ReceiveRequestNode expects GeneDataRequest, got {type(request).__name__}."
+            )
+
+        if not isinstance(request.query, str):
+            raise TypeError("GeneDataRequest.query must be a string.")
+
+        if not request.query.strip():
+            raise ValueError("GeneDataRequest.query cannot be empty.")
+
+    def _clean_query(self, query: str) -> str:
+        """
+        Light query normalization.
+
+        当前只做轻量处理：
+        - 去前后空白
+        - 合并多余空格
+        - 保留中文/英文混合查询原貌
+        """
+        query = query.strip()
+        query = re.sub(r"\s+", " ", query)
+        return query
+
+
+# ----------------------------------------------------------------------
+# Local test
+# ----------------------------------------------------------------------
+
+if __name__ == "__main__":
+
+    print("=" * 60)
+    print("ReceiveRequestNode Test")
+    print("=" * 60)
+
+    from AGT.branches.gene_data.schemas.request_schema import GeneDataRequest
+    from AGT.branches.gene_data.schemas.state_schema import GeneDataState
+
+    request = GeneDataRequest(
+        query="   查   TP53   的别名 和 相关疾病   ",
+        user_id="demo_user",
+        source="local_test",
+    )
+
+    state = GeneDataState(
+        request=request,
+        branch_name="gene_data",
+        status="initialized",
+    )
+
+    node = ReceiveRequestNode(config={"debug": True})
+    new_state = node.run(state)
+
+    print("\nCleaned Query:")
+    print(new_state.request.query)
+
+    print("\nState Status:")
+    print(new_state.status)
+
+    print("\nState Meta:")
+    print(new_state.meta)
+
+    print("\nState Dict:")
+    print(new_state.to_dict())

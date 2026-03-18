@@ -1,0 +1,6746 @@
+[
+  {
+    "type": "HP:0001626",
+    "typename": "Abnormality of the cardiovascular system",
+    "type_cname": "心血管系统异常",
+    "data": [
+      {
+        "id": "HP:0000822",
+        "name": "Hypertension",
+        "cname": "高血压",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177627,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0000822",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205873,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000822",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000978",
+        "name": "Bruising susceptibility",
+        "cname": "瘀斑易感性",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186545,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0000978",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205845,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000978",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000979",
+        "name": "Purpura",
+        "cname": "紫癜",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205881,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000979",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001297",
+        "name": "Stroke",
+        "cname": "卒中",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205882,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0001297",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001433",
+        "name": "Hepatosplenomegaly",
+        "cname": "肝脾肿大",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214800,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0001433",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001626",
+        "name": "Abnormality of the cardiovascular system",
+        "cname": "心血管系统的任何异常。",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205852,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0001626",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001658",
+        "name": "Myocardial infarction",
+        "cname": "心肌梗死",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186525,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0001658",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205883,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0001658",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001744",
+        "name": "Splenomegaly",
+        "cname": "脾肿大",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186540,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0001744",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001962",
+        "name": "Palpitations",
+        "cname": "心悸",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177635,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0001962",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002326",
+        "name": "Transient ischemic attack",
+        "cname": "短暂性脑缺血发作",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186547,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0002326",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002716",
+        "name": "Lymphadenopathy",
+        "cname": "淋巴结肿大",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214795,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0002716",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0025017",
+        "name": "Capillary fragility",
+        "cname": "毛细血管脆性",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205863,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0025017",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0031364",
+        "name": "Ecchymosis",
+        "cname": "瘀斑",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205892,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0031364",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0033505",
+        "name": "Livedo reticularis",
+        "cname": "网状青斑",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205895,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0033505",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0100659",
+        "name": "Abnormal cerebral vascular morphology",
+        "cname": "脑血管形态异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186538,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0100659",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0025142",
+    "typename": "Constitutional symptom",
+    "type_cname": "全身症状",
+    "data": [
+      {
+        "id": "HP:0002027",
+        "name": "Abdominal pain",
+        "cname": "腹痛",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177636,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0002027",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214789,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0002027",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0003418",
+        "name": "Back pain",
+        "cname": "背部疼痛",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214791,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0003418",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012378",
+        "name": "Fatigue",
+        "cname": "疲乏",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186535,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0012378",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012432",
+        "name": "Chronic fatigue",
+        "cname": "慢性疲劳",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214793,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0012432",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012531",
+        "name": "Pain",
+        "cname": "疼痛",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:668"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 234857,
+            "database_id": "ORPHA:668",
+            "disease_name": "Osteosarcoma",
+            "qualifier": "",
+            "hpo_id": "HP:0012531",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0032147",
+        "name": "Erythromelalgia",
+        "cname": "红斑性肢痛症",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186552,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0032147",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0100749",
+        "name": "Chest pain",
+        "cname": "胸痛",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186539,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0100749",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0040064",
+    "typename": "Abnormality of limbs",
+    "type_cname": "肢体异常",
+    "data": [
+      {
+        "id": "HP:0000944",
+        "name": "Abnormal metaphysis morphology",
+        "cname": "干骺端形态异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:668"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 234853,
+            "database_id": "ORPHA:668",
+            "disease_name": "Osteosarcoma",
+            "qualifier": "",
+            "hpo_id": "HP:0000944",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0006489",
+        "name": "Abnormal femoral metaphysis morphology",
+        "cname": "股骨干骺端形态异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:668"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 234852,
+            "database_id": "ORPHA:668",
+            "disease_name": "Osteosarcoma",
+            "qualifier": "",
+            "hpo_id": "HP:0006489",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0006491",
+        "name": "Abnormal tibial metaphysis morphology",
+        "cname": "胫骨干骺端形态异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:668"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 234856,
+            "database_id": "ORPHA:668",
+            "disease_name": "Osteosarcoma",
+            "qualifier": "",
+            "hpo_id": "HP:0006491",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0010741",
+        "name": "Pedal edema",
+        "cname": "下肢水肿",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205901,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0010741",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0000769",
+    "typename": "Abnormality of the breast",
+    "type_cname": "乳房异常",
+    "data": [
+      {
+        "id": "HP:0003002",
+        "name": "Breast carcinoma",
+        "cname": "乳腺癌",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:114480"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 96572,
+            "database_id": "OMIM:114480",
+            "disease_name": "Breast cancer",
+            "qualifier": "",
+            "hpo_id": "HP:0003002",
+            "evidence": "IEA",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "OMIM:151623"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 148003,
+            "database_id": "OMIM:151623",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0003002",
+            "evidence": "IEA",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:145"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 190206,
+            "database_id": "ORPHA:145",
+            "disease_name": "Hereditary breast and/or ovarian cancer syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0003002",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214806,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0003002",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254031,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0003002",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0025031",
+    "typename": "Abnormality of the digestive system",
+    "type_cname": "消化系统异常",
+    "data": [
+      {
+        "id": "HP:0000952",
+        "name": "Jaundice",
+        "cname": "黄疸",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214794,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0000952",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001402",
+        "name": "Hepatocellular carcinoma",
+        "cname": "肝细胞癌",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:114550"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 141905,
+            "database_id": "OMIM:114550",
+            "disease_name": "Hepatocellular carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0001402",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001413",
+        "name": "Micronodular cirrhosis",
+        "cname": "小结节性肝硬化",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:114550"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 141906,
+            "database_id": "OMIM:114550",
+            "disease_name": "Hepatocellular carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0001413",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001738",
+        "name": "Exocrine pancreatic insufficiency",
+        "cname": "胰腺外分泌功能不全",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214787,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0001738",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002013",
+        "name": "Vomiting",
+        "cname": "呕吐",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:260500"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 4049,
+            "database_id": "OMIM:260500",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0002013",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002017",
+        "name": "Nausea and vomiting",
+        "cname": "恶心和呕吐",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214801,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0002017",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002018",
+        "name": "Nausea",
+        "cname": "恶心",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:260500"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 4055,
+            "database_id": "OMIM:260500",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0002018",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002039",
+        "name": "Anorexia",
+        "cname": "厌食症",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214790,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0002039",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002254",
+        "name": "Intermittent diarrhea",
+        "cname": "间歇性腹泻",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214802,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0002254",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002894",
+        "name": "Neoplasm of the pancreas",
+        "cname": "胰腺肿瘤",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:260350"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 77618,
+            "database_id": "OMIM:260350",
+            "disease_name": "Pancreatic cancer",
+            "qualifier": "",
+            "hpo_id": "HP:0002894",
+            "evidence": "IEA",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "OMIM:151623"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 148001,
+            "database_id": "OMIM:151623",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002894",
+            "evidence": "IEA",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:145"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 190208,
+            "database_id": "ORPHA:145",
+            "disease_name": "Hereditary breast and/or ovarian cancer syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002894",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254050,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002894",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002896",
+        "name": "Neoplasm of the liver",
+        "cname": "肝脏肿瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214804,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0002896",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0003003",
+        "name": "Colon cancer",
+        "cname": "结肠癌",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:151623"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 148004,
+            "database_id": "OMIM:151623",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0003003",
+            "evidence": "IEA",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214807,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0003003",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254051,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0003003",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0004389",
+        "name": "Intestinal pseudo-obstruction",
+        "cname": "假性肠梗阻",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214796,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0004389",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0004396",
+        "name": "Poor appetite",
+        "cname": "食欲不振",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214792,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0004396",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0005249",
+        "name": "Functional intestinal obstruction",
+        "cname": "功能性肠梗阻",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214797,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0005249",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0006572",
+        "name": "Subacute progressive viral hepatitis",
+        "cname": "亚急性进行性病毒性肝炎",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:114550"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 141904,
+            "database_id": "OMIM:114550",
+            "disease_name": "Hepatocellular carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0006572",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0006716",
+        "name": "Hereditary nonpolyposis colorectal carcinoma",
+        "cname": "遗传性非息肉性结直肠癌",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:114500"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 41817,
+            "database_id": "OMIM:114500",
+            "disease_name": "Colorectal cancer",
+            "qualifier": "",
+            "hpo_id": "HP:0006716",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0006725",
+        "name": "Pancreatic adenocarcinoma",
+        "cname": "胰腺腺癌",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214786,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0006725",
+            "evidence": "TAS",
+            "frequency": "Obligate",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0006753",
+        "name": "Neoplasm of the stomach",
+        "cname": "胃新生物",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:114500"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 41822,
+            "database_id": "OMIM:114500",
+            "disease_name": "Colorectal cancer",
+            "qualifier": "",
+            "hpo_id": "HP:0006753",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0007378",
+        "name": "Neoplasm of the gastrointestinal tract",
+        "cname": "胃肠道新生物",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254038,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0007378",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012126",
+        "name": "Stomach cancer",
+        "cname": "胃癌",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254040,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0012126",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012334",
+        "name": "Extrahepatic cholestasis",
+        "cname": "肝外胆汁淤积",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214798,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0012334",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0030406",
+        "name": "Primary peritoneal carcinoma",
+        "cname": "原发性腹膜癌",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:145"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 190204,
+            "database_id": "ORPHA:145",
+            "disease_name": "Hereditary breast and/or ovarian cancer syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0030406",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0100592",
+        "name": "Peritoneal abscess",
+        "cname": "腹膜脓肿",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214809,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0100592",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0100743",
+        "name": "Neoplasm of the rectum",
+        "cname": "直肠肿瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254063,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0100743",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0200063",
+        "name": "Colorectal polyposis",
+        "cname": "结直肠息肉病",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254045,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0200063",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0001197",
+    "typename": "Abnormality of prenatal development or birth",
+    "type_cname": "胎儿产前发育或出生异常",
+    "data": [
+      {
+        "id": "HP:0100768",
+        "name": "Choriocarcinoma",
+        "cname": "绒癌",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:151623"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 148009,
+            "database_id": "OMIM:151623",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0100768",
+            "evidence": "IEA",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254064,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0100768",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0033127",
+    "typename": "Abnormality of the musculoskeletal system",
+    "type_cname": "肌肉骨骼系统异常",
+    "data": [
+      {
+        "id": "HP:0000252",
+        "name": "Microcephaly",
+        "cname": "小头畸形",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73495,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0000252",
+            "evidence": "PCS",
+            "frequency": "2/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000939",
+        "name": "Osteoporosis",
+        "cname": "骨质疏松",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205842,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000939",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001276",
+        "name": "Hypertonia",
+        "cname": "肌张力增高",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:2807"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 178827,
+            "database_id": "ORPHA:2807",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0001276",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001324",
+        "name": "Muscle weakness",
+        "cname": "肌无力",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177632,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0001324",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205851,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0001324",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001386",
+        "name": "Joint swelling",
+        "cname": "关节肿胀",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:668"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 234854,
+            "database_id": "ORPHA:668",
+            "disease_name": "Osteosarcoma",
+            "qualifier": "",
+            "hpo_id": "HP:0001386",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002669",
+        "name": "Osteosarcoma",
+        "cname": "骨肉瘤",
+        "disease": [
+          {
+            "reference": [
+              "PMID:12085209"
+            ],
+            "onset": {
+              "id": "HP:0025709",
+              "name": "Intermediate young adult onset"
+            },
+            "id": 4053,
+            "database_id": "OMIM:260500",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0002669",
+            "evidence": "PCS",
+            "frequency": "1/1",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "OMIM:259500"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 99055,
+            "database_id": "OMIM:259500",
+            "disease_name": "Osteosarcoma",
+            "qualifier": "",
+            "hpo_id": "HP:0002669",
+            "evidence": "IEA",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "OMIM:151623"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 148010,
+            "database_id": "OMIM:151623",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002669",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254034,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002669",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002690",
+        "name": "Large sella turcica",
+        "cname": "大蝶鞍",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205888,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0002690",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002750",
+        "name": "Delayed skeletal maturation",
+        "cname": "骨成熟延迟",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73496,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0002750",
+            "evidence": "PCS",
+            "frequency": "1/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002756",
+        "name": "Pathologic fracture",
+        "cname": "病理性骨折",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:668"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 234862,
+            "database_id": "ORPHA:668",
+            "disease_name": "Osteosarcoma",
+            "qualifier": "",
+            "hpo_id": "HP:0002756",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002797",
+        "name": "Osteolysis",
+        "cname": "骨质溶解",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:668"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 234851,
+            "database_id": "ORPHA:668",
+            "disease_name": "Osteosarcoma",
+            "qualifier": "",
+            "hpo_id": "HP:0002797",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002859",
+        "name": "Rhabdomyosarcoma",
+        "cname": "横纹肌肉瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254035,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002859",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002953",
+        "name": "Vertebral compression fracture",
+        "cname": "椎体压缩性骨折",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205889,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0002953",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0007126",
+        "name": "Proximal amyotrophy",
+        "cname": "近端肌萎缩",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205859,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0007126",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0010885",
+        "name": "Avascular necrosis",
+        "cname": "缺血性坏死",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205902,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0010885",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0025383",
+        "name": "Dorsocervical fat pad",
+        "cname": "颈背部脂肪垫",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205864,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0025383",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0030200",
+        "name": "Fatiguable weakness of proximal limb muscles",
+        "cname": "近端肢体肌肉疲劳性无力",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205905,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0030200",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0001871",
+    "typename": "Abnormality of blood and blood-forming tissues",
+    "type_cname": "血液或造血组织异常",
+    "data": [
+      {
+        "id": "HP:0001872",
+        "name": "Abnormality of thrombocytes",
+        "cname": "血小板异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186526,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0001872",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001888",
+        "name": "Lymphopenia",
+        "cname": "淋巴细胞减少症",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205853,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0001888",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001892",
+        "name": "Abnormal bleeding",
+        "cname": "异常出血",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186523,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0001892",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001894",
+        "name": "Thrombocytosis",
+        "cname": "血小板增多症",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186527,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0001894",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001903",
+        "name": "Anemia",
+        "cname": "贫血",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73503,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0001903",
+            "evidence": "PCS",
+            "frequency": "2/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001909",
+        "name": "Leukemia",
+        "cname": "白血病",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254032,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0001909",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001974",
+        "name": "Leukocytosis",
+        "cname": "白细胞增多症",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186546,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0001974",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205855,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0001974",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002488",
+        "name": "Acute leukemia",
+        "cname": "急性白血病",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:151623"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 148002,
+            "database_id": "OMIM:151623",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002488",
+            "evidence": "IEA",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186548,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0002488",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002665",
+        "name": "Lymphoma",
+        "cname": "淋巴瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254033,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002665",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002863",
+        "name": "Myelodysplasia",
+        "cname": "骨髓增生异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186549,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0002863",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254047,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002863",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0003010",
+        "name": "Prolonged bleeding time",
+        "cname": "出血时间延长",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186528,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0003010",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0004313",
+        "name": "Decreased circulating antibody level",
+        "cname": "循环抗体水平降低",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73494,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0004313",
+            "evidence": "PCS",
+            "frequency": "2/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0004420",
+        "name": "Arterial thrombosis",
+        "cname": "动脉血栓形成",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186530,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0004420",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0004808",
+        "name": "Acute myeloid leukemia",
+        "cname": "急性髓性白血病",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254052,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0004808",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0004936",
+        "name": "Venous thrombosis",
+        "cname": "静脉血栓形成",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186531,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0004936",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0005513",
+        "name": "Increased megakaryocyte count",
+        "cname": "巨核细胞计数增加",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186532,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0005513",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0005561",
+        "name": "Abnormality of bone marrow cell morphology",
+        "cname": "骨髓细胞形态异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186533,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0005561",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0006721",
+        "name": "Acute lymphoblastic leukemia",
+        "cname": "急性淋巴细胞白血病",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254053,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0006721",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0011875",
+        "name": "Abnormal platelet morphology",
+        "cname": "血小板形态异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186534,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0011875",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0011974",
+        "name": "Myelofibrosis",
+        "cname": "骨髓纤维化",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186550,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0011974",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012133",
+        "name": "Erythroid hypoplasia",
+        "cname": "红系发育不良",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73501,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0012133",
+            "evidence": "PCS",
+            "frequency": "2/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012189",
+        "name": "Hodgkin lymphoma",
+        "cname": "霍奇金淋巴瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254057,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0012189",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012410",
+        "name": "Pure red cell aplasia",
+        "cname": "纯红细胞再生障碍性贫血",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73502,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0012410",
+            "evidence": "PCS",
+            "frequency": "2/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012539",
+        "name": "Non-Hodgkin lymphoma",
+        "cname": "非霍奇金淋巴瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254059,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0012539",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0030243",
+        "name": "Hepatic vein thrombosis",
+        "cname": "肝静脉血栓形成",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186551,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0030243",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0031388",
+        "name": "Megakaryocyte nucleus hyperlobulation",
+        "cname": "巨核细胞核分叶过多",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186536,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0031388",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0031891",
+        "name": "Decreased eosinophil count",
+        "cname": "嗜酸性粒细胞计数减低",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205874,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0031891",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0000119",
+    "typename": "Abnormality of the genitourinary system",
+    "type_cname": "泌尿生殖系统异常",
+    "data": [
+      {
+        "id": "HP:0000029",
+        "name": "Testicular atrophy",
+        "cname": "睾丸萎缩",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73504,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0000029",
+            "evidence": "PCS",
+            "frequency": "1/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000080",
+        "name": "Abnormality of reproductive system physiology",
+        "cname": "生殖系统生理机能异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177623,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0000080",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000135",
+        "name": "Hypogonadism",
+        "cname": "性腺功能减退症",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73507,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0000135",
+            "evidence": "PCS",
+            "frequency": "1/1",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000141",
+        "name": "Amenorrhea",
+        "cname": "闭经",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205869,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000141",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000869",
+        "name": "Secondary amenorrhea",
+        "cname": "继发性闭经",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205879,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000869",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000876",
+        "name": "Oligomenorrhea",
+        "cname": "月经稀发",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205880,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000876",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002667",
+        "name": "Nephroblastoma",
+        "cname": "肾母细胞瘤",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:151623"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 148011,
+            "database_id": "OMIM:151623",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002667",
+            "evidence": "IEA",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002891",
+        "name": "Uterine leiomyosarcoma",
+        "cname": "子宫平滑肌肉瘤",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:114500"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 41819,
+            "database_id": "OMIM:114500",
+            "disease_name": "Colorectal cancer",
+            "qualifier": "",
+            "hpo_id": "HP:0002891",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0003110",
+        "name": "Abnormality of urine homeostasis",
+        "cname": "尿稳态平衡异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177650,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0003110",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0005584",
+        "name": "Renal cell carcinoma",
+        "cname": "肾细胞癌",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:114500"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 41820,
+            "database_id": "OMIM:114500",
+            "disease_name": "Colorectal cancer",
+            "qualifier": "",
+            "hpo_id": "HP:0005584",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0006740",
+        "name": "Transitional cell carcinoma of the bladder",
+        "cname": "膀胱移行细胞癌",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:114500"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 41821,
+            "database_id": "OMIM:114500",
+            "disease_name": "Colorectal cancer",
+            "qualifier": "",
+            "hpo_id": "HP:0006740",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0009726",
+        "name": "Renal neoplasm",
+        "cname": "肾肿瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254054,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0009726",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0010788",
+        "name": "Testicular neoplasm",
+        "cname": "睾丸肿瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254055,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0010788",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0011027",
+        "name": "Abnormal fallopian tube morphology",
+        "cname": "输卵管形态异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:145"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 190203,
+            "database_id": "ORPHA:145",
+            "disease_name": "Hereditary breast and/or ovarian cancer syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0011027",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012125",
+        "name": "Prostate cancer",
+        "cname": "前列腺癌",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:151623"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 148006,
+            "database_id": "OMIM:151623",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0012125",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:145"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 190209,
+            "database_id": "ORPHA:145",
+            "disease_name": "Hereditary breast and/or ovarian cancer syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0012125",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254056,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0012125",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0025318",
+        "name": "Ovarian carcinoma",
+        "cname": "卵巢癌",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214808,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0025318",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0031845",
+        "name": "Abnormal libido",
+        "cname": "性欲异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205894,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0031845",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0100615",
+        "name": "Ovarian neoplasm",
+        "cname": "卵巢肿瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:145"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 190205,
+            "database_id": "ORPHA:145",
+            "disease_name": "Hereditary breast and/or ovarian cancer syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0100615",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254062,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0100615",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0100787",
+        "name": "Prostate neoplasm",
+        "cname": "前列腺肿瘤",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:151623"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 148008,
+            "database_id": "OMIM:151623",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0100787",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0410067",
+        "name": "Increased level of L-fucose in urine",
+        "cname": "尿液L-岩藻糖水平增高",
+        "disease": [
+          {
+            "reference": [
+              "PMID:2311216"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 77620,
+            "database_id": "OMIM:260350",
+            "disease_name": "Pancreatic cancer",
+            "qualifier": "",
+            "hpo_id": "HP:0410067",
+            "evidence": "PCS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0001574",
+    "typename": "Abnormality of the integument",
+    "type_cname": "体壁的异常",
+    "data": [
+      {
+        "id": "HP:0000953",
+        "name": "Hyperpigmentation of the skin",
+        "cname": "皮肤色素沉着",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205843,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000953",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000963",
+        "name": "Thin skin",
+        "cname": "皮肤变薄",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205844,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000963",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000975",
+        "name": "Hyperhidrosis",
+        "cname": "多汗症",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177629,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0000975",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000998",
+        "name": "Hypertrichosis",
+        "cname": "多毛症",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177630,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0000998",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001007",
+        "name": "Hirsutism",
+        "cname": "多毛症；女性多毛症",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205846,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0001007",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001050",
+        "name": "Plethora",
+        "cname": "多血症（红细胞增多症）",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205847,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0001050",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001058",
+        "name": "Poor wound healing",
+        "cname": "伤口愈合不良",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205848,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0001058",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001061",
+        "name": "Acne",
+        "cname": "痤疮",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205849,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0001061",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001065",
+        "name": "Striae distensae",
+        "cname": "萎缩纹",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177631,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0001065",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205850,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0001065",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002209",
+        "name": "Sparse scalp hair",
+        "cname": "脱发",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205885,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0002209",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0007588",
+        "name": "Reticular hyperpigmentation",
+        "cname": "网状色素沉着",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73505,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0007588",
+            "evidence": "PCS",
+            "frequency": "2/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0008404",
+        "name": "Nail dystrophy",
+        "cname": "甲营养不良",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73506,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0008404",
+            "evidence": "PCS",
+            "frequency": "0/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0011370",
+        "name": "Recurrent cutaneous fungal infections",
+        "cname": "复发性皮肤真菌感染",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205890,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0011370",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0031284",
+        "name": "Flushing",
+        "cname": "红晕",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205891,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0031284",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0200022",
+        "name": "Choroid plexus papilloma",
+        "cname": "脉络丛乳头状瘤",
+        "disease": [
+          {
+            "reference": [
+              "PMID:12085209"
+            ],
+            "onset": {
+              "id": "HP:0025710",
+              "name": "Late young adult onset"
+            },
+            "id": 4054,
+            "database_id": "OMIM:260500",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0200022",
+            "evidence": "PCS",
+            "frequency": "1/1",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:2807"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 178832,
+            "database_id": "ORPHA:2807",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0200022",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0200042",
+        "name": "Skin ulcer",
+        "cname": "皮肤溃疡",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205896,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0200042",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0001608",
+    "typename": "Abnormality of the voice",
+    "type_cname": "声音异常",
+    "data": []
+  },
+  {
+    "type": "HP:0002664",
+    "typename": "Neoplasm",
+    "type_cname": "肿瘤",
+    "data": [
+      {
+        "id": "HP:0002664",
+        "name": "Neoplasm",
+        "cname": "肿瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:2807"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 178828,
+            "database_id": "ORPHA:2807",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0002664",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254030,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002664",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002861",
+        "name": "Melanoma",
+        "cname": "黑色素瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:145"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 190207,
+            "database_id": "ORPHA:145",
+            "disease_name": "Hereditary breast and/or ovarian cancer syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002861",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214803,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0002861",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254046,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002861",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002885",
+        "name": "Medulloblastoma",
+        "cname": "髓母细胞瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254048,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002885",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002888",
+        "name": "Ependymoma",
+        "cname": "室管膜瘤",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:137800"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 22292,
+            "database_id": "OMIM:137800",
+            "disease_name": "Glioma susceptibility 1",
+            "qualifier": "",
+            "hpo_id": "HP:0002888",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254036,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002888",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002890",
+        "name": "Thyroid carcinoma",
+        "cname": "甲状腺癌",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254049,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0002890",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0006744",
+        "name": "Adrenocortical carcinoma",
+        "cname": "肾上腺皮质癌",
+        "disease": [
+          {
+            "reference": [
+              "PMID:18762572"
+            ],
+            "onset": {
+              "id": "HP:0003593",
+              "name": "Infantile onset"
+            },
+            "id": 113795,
+            "database_id": "OMIM:202300",
+            "disease_name": "Adrenocortical carcinoma, pediatric",
+            "qualifier": "",
+            "hpo_id": "HP:0006744",
+            "evidence": "PCS",
+            "frequency": "1/1",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "OMIM:151623"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 148013,
+            "database_id": "OMIM:151623",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0006744",
+            "evidence": "IEA",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177622,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0006744",
+            "evidence": "TAS",
+            "frequency": "Obligate",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254037,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0006744",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0008291",
+        "name": "Pituitary corticotropic cell adenoma",
+        "cname": "垂体促肾上腺皮质激素腺瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205867,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0008291",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0009592",
+        "name": "Astrocytoma",
+        "cname": "星形细胞瘤",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:137800"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 22290,
+            "database_id": "OMIM:137800",
+            "disease_name": "Glioma susceptibility 1",
+            "qualifier": "",
+            "hpo_id": "HP:0009592",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254039,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0009592",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0009919",
+        "name": "Retinoblastoma",
+        "cname": "视网膜母细胞瘤",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:259500"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 99054,
+            "database_id": "OMIM:259500",
+            "disease_name": "Osteosarcoma",
+            "qualifier": "",
+            "hpo_id": "HP:0009919",
+            "evidence": "IEA",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012174",
+        "name": "Glioblastoma multiforme",
+        "cname": "多形性胶质母细胞瘤",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:137800"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 22291,
+            "database_id": "OMIM:137800",
+            "disease_name": "Glioma susceptibility 1",
+            "qualifier": "",
+            "hpo_id": "HP:0012174",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254041,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0012174",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012288",
+        "name": "Neoplasm of head and neck",
+        "cname": "头颈部肿瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254058,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0012288",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0030070",
+        "name": "Central primitive neuroectodermal tumor",
+        "cname": "中枢性原始神经外胚层肿瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254042,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0030070",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0030078",
+        "name": "Lung adenocarcinoma",
+        "cname": "肺腺癌",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:151623"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 148005,
+            "database_id": "OMIM:151623",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0030078",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177647,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0030078",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0030392",
+        "name": "Choroid plexus carcinoma",
+        "cname": "脉络丛癌",
+        "disease": [
+          {
+            "reference": [
+              "PMID:18762572"
+            ],
+            "onset": {
+              "id": "HP:0003593",
+              "name": "Infantile onset"
+            },
+            "id": 113794,
+            "database_id": "OMIM:202300",
+            "disease_name": "Adrenocortical carcinoma, pediatric",
+            "qualifier": "",
+            "hpo_id": "HP:0030392",
+            "evidence": "PCS",
+            "frequency": "1/1",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254043,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0030392",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0030448",
+        "name": "Soft tissue sarcoma",
+        "cname": "软组织肉瘤",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:151623"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 148007,
+            "database_id": "OMIM:151623",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0030448",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0100006",
+        "name": "Neoplasm of the central nervous system",
+        "cname": "中枢神经系统的肿瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254044,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0100006",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0100526",
+        "name": "Neoplasm of the lung",
+        "cname": "肺部肿瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254060,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0100526",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0100605",
+        "name": "Neoplasm of the larynx",
+        "cname": "喉部肿瘤",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:524"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 254061,
+            "database_id": "ORPHA:524",
+            "disease_name": "Li-Fraumeni syndrome",
+            "qualifier": "",
+            "hpo_id": "HP:0100605",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0100630",
+        "name": "Neoplasia of the nasopharynx",
+        "cname": "鼻咽部肿瘤",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:607107"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 107611,
+            "database_id": "OMIM:607107",
+            "disease_name": "Nasopharyngeal carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0100630",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0001939",
+    "typename": "Abnormality of metabolism/homeostasis",
+    "type_cname": "代谢紊乱或稳态失衡",
+    "data": [
+      {
+        "id": "HP:0000819",
+        "name": "Diabetes mellitus",
+        "cname": "糖尿病",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177626,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0000819",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205872,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000819",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214799,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0000819",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001939",
+        "name": "Abnormality of metabolism/homeostasis",
+        "cname": "代谢紊乱/稳态失衡",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177634,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0001939",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001945",
+        "name": "Fever",
+        "cname": "发热",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:668"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 234861,
+            "database_id": "ORPHA:668",
+            "disease_name": "Osteosarcoma",
+            "qualifier": "",
+            "hpo_id": "HP:0001945",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002900",
+        "name": "Hypokalemia",
+        "cname": "低钾血症",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177637,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0002900",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002910",
+        "name": "Elevated hepatic transaminase",
+        "cname": "肝脏转氨酶升高",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214805,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0002910",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0003155",
+        "name": "Elevated circulating alkaline phosphatase concentration",
+        "cname": "碱性磷酸酶升高",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:668"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 234855,
+            "database_id": "ORPHA:668",
+            "disease_name": "Osteosarcoma",
+            "qualifier": "",
+            "hpo_id": "HP:0003155",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0025435",
+        "name": "Increased circulating lactate dehydrogenase concentration",
+        "cname": "乳酸脱氢酶活性增高",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:668"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 234858,
+            "database_id": "ORPHA:668",
+            "disease_name": "Osteosarcoma",
+            "qualifier": "",
+            "hpo_id": "HP:0025435",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0040270",
+        "name": "Impaired glucose tolerance",
+        "cname": "葡萄糖耐量下降",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205875,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0040270",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0045040",
+        "name": "Abnormal lactate dehydrogenase level",
+        "cname": "乳酸脱氢酶活性异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:668"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 234859,
+            "database_id": "ORPHA:668",
+            "disease_name": "Osteosarcoma",
+            "qualifier": "",
+            "hpo_id": "HP:0045040",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0000478",
+    "typename": "Abnormality of the eye",
+    "type_cname": "眼部异常",
+    "data": [
+      {
+        "id": "HP:0000505",
+        "name": "Visual impairment",
+        "cname": "视觉障碍",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:2807"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 178825,
+            "database_id": "ORPHA:2807",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0000505",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186544,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0000505",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001085",
+        "name": "Papilledema",
+        "cname": "视乳头水肿",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:260500"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 4050,
+            "database_id": "OMIM:260500",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0001085",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001123",
+        "name": "Visual field defect",
+        "cname": "视野缺损",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205899,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0001123",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0007807",
+        "name": "Optic nerve compression",
+        "cname": "视神经受压",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205900,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0007807",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0100576",
+        "name": "Amaurosis fugax",
+        "cname": "一时性黑蒙",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186537,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0100576",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0002086",
+    "typename": "Abnormality of the respiratory system",
+    "type_cname": "呼吸系统异常",
+    "data": [
+      {
+        "id": "HP:0002086",
+        "name": "Abnormality of the respiratory system",
+        "cname": "呼吸系统异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205884,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0002086",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002206",
+        "name": "Pulmonary fibrosis",
+        "cname": "肺纤维化",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73509,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0002206",
+            "evidence": "PCS",
+            "frequency": "0/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0045027",
+    "typename": "Abnormality of the thoracic cavity",
+    "type_cname": "胸腔异常",
+    "data": []
+  },
+  {
+    "type": "HP:0000707",
+    "typename": "Abnormality of the nervous system",
+    "type_cname": "神经系统异常",
+    "data": [
+      {
+        "id": "HP:0000238",
+        "name": "Hydrocephalus",
+        "cname": "脑积水",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:260500"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 4052,
+            "database_id": "OMIM:260500",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0000238",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:2807"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 178824,
+            "database_id": "ORPHA:2807",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0000238",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000708",
+        "name": "Behavioral abnormality",
+        "cname": "非典型行为",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205870,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000708",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000709",
+        "name": "Psychosis",
+        "cname": "精神病",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205897,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000709",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000712",
+        "name": "Emotional lability",
+        "cname": "情绪不稳",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205871,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000712",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000716",
+        "name": "Depression",
+        "cname": "抑郁",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205877,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000716",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000725",
+        "name": "Psychotic episodes",
+        "cname": "精神病发作",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205878,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000725",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000726",
+        "name": "Dementia",
+        "cname": "痴呆",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205898,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0000726",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000737",
+        "name": "Irritability",
+        "cname": "易激惹",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177624,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0000737",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0000739",
+        "name": "Anxiety",
+        "cname": "焦虑",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177625,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0000739",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001249",
+        "name": "Intellectual disability",
+        "cname": "智力障碍",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73512,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0001249",
+            "evidence": "PCS",
+            "frequency": "2/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001250",
+        "name": "Seizure",
+        "cname": "癫痫发作",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:260500"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 4051,
+            "database_id": "OMIM:260500",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0001250",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:2807"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 178826,
+            "database_id": "ORPHA:2807",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0001250",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001263",
+        "name": "Global developmental delay",
+        "cname": "全面发育迟缓",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73498,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0001263",
+            "evidence": "PCS",
+            "frequency": "2/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002069",
+        "name": "Bilateral tonic-clonic seizure",
+        "cname": "双侧强直- 阵挛发作",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73493,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0002069",
+            "evidence": "PCS",
+            "frequency": "1/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002076",
+        "name": "Migraine",
+        "cname": "偏头痛",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186524,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0002076",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002315",
+        "name": "Headache",
+        "cname": "头痛",
+        "disease": [
+          {
+            "reference": [
+              "OMIM:260500"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 4056,
+            "database_id": "OMIM:260500",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0002315",
+            "evidence": "TAS",
+            "frequency": "",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186541,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0002315",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205886,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0002315",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0002354",
+        "name": "Memory impairment",
+        "cname": "记忆障碍",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205887,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0002354",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0003401",
+        "name": "Paresthesia",
+        "cname": "感觉异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186529,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0003401",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0004374",
+        "name": "Hemiplegia/hemiparesis",
+        "cname": "偏瘫/轻偏瘫",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:2807"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 178829,
+            "database_id": "ORPHA:2807",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0004374",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0011748",
+        "name": "Adrenocorticotropic hormone deficiency",
+        "cname": "促肾上腺皮质激素不足",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177641,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0011748",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0011999",
+        "name": "Paranoia",
+        "cname": "偏执狂",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205903,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0011999",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012639",
+        "name": "Abnormal nervous system morphology",
+        "cname": "神经系统形态异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:2807"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 178830,
+            "database_id": "ORPHA:2807",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0012639",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0025269",
+        "name": "Panic attack",
+        "cname": "惊恐发作（急性焦虑发作）",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177644,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0025269",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205904,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0025269",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0031589",
+        "name": "Suicidal ideation",
+        "cname": "自杀意念",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205893,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0031589",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0100543",
+        "name": "Cognitive impairment",
+        "cname": "认知功能损害",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:2807"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 178831,
+            "database_id": "ORPHA:2807",
+            "disease_name": "Papilloma of choroid plexus",
+            "qualifier": "",
+            "hpo_id": "HP:0100543",
+            "evidence": "TAS",
+            "frequency": "Occasional",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0100785",
+        "name": "Insomnia",
+        "cname": "失眠",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186543,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0100785",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0001507",
+    "typename": "Growth abnormality",
+    "type_cname": "生长异常",
+    "data": [
+      {
+        "id": "HP:0001510",
+        "name": "Growth delay",
+        "cname": "生长延迟",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73508,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0001510",
+            "evidence": "PCS",
+            "frequency": "2/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001824",
+        "name": "Weight loss",
+        "cname": "体重减轻",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177633,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0001824",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:1333"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 214788,
+            "database_id": "ORPHA:1333",
+            "disease_name": "Familial pancreatic carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0001824",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:668"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 234860,
+            "database_id": "ORPHA:668",
+            "disease_name": "Osteosarcoma",
+            "qualifier": "",
+            "hpo_id": "HP:0001824",
+            "evidence": "TAS",
+            "frequency": "Very rare",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0001956",
+        "name": "Truncal obesity",
+        "cname": "躯干性肥胖",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205854,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0001956",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0004322",
+        "name": "Short stature",
+        "cname": "身材矮小",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73497,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0004322",
+            "evidence": "PCS",
+            "frequency": "2/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0004324",
+        "name": "Increased body weight",
+        "cname": "体重增加",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177640,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0004324",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205858,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0004324",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012743",
+        "name": "Abdominal obesity",
+        "cname": "腹型肥胖",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205862,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0012743",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0002715",
+    "typename": "Abnormality of the immune system",
+    "type_cname": "免疫系统异常",
+    "data": [
+      {
+        "id": "HP:0002721",
+        "name": "Immunodeficiency",
+        "cname": "免疫缺陷",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205856,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0002721",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0000818",
+    "typename": "Abnormality of the endocrine system",
+    "type_cname": "内分泌系统异常",
+    "data": [
+      {
+        "id": "HP:0000859",
+        "name": "Hyperaldosteronism",
+        "cname": "醛固酮增多症",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177628,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0000859",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0003118",
+        "name": "Increased circulating cortisol level",
+        "cname": "血皮质醇水平增加",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177638,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0003118",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205865,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0003118",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0003154",
+        "name": "Increased circulating ACTH level",
+        "cname": "血促肾上腺皮质激素（ACTH）水平升高",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205857,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0003154",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0003466",
+        "name": "Paradoxical increased cortisol secretion on dexamethasone suppression test",
+        "cname": "地塞米松抑制试验皮质醇分泌反常增加",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177639,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0003466",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205866,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0003466",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0008221",
+        "name": "Adrenal hyperplasia",
+        "cname": "肾上腺增生",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205860,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0008221",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0012030",
+        "name": "Increased urinary cortisol level",
+        "cname": "尿皮质醇水平增高",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177642,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0012030",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          },
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205868,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0012030",
+            "evidence": "TAS",
+            "frequency": "Very frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0025134",
+        "name": "Increased serum estradiol",
+        "cname": "血清雌二醇增多",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177643,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0025134",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0025380",
+        "name": "Increased circulating androstenedione concentration",
+        "cname": "血液雄烯二酮升高",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177645,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0025380",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0025436",
+        "name": "Elevated serum 11-deoxycortisol",
+        "cname": "血清11-脱氧皮质醇升高",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177646,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0025436",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0030348",
+        "name": "Increased circulating androgen concentration",
+        "cname": "循环雄激素浓度增加",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177648,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0030348",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0500022",
+        "name": "Abnormal circulating dehydroepiandrosterone concentration",
+        "cname": "血液脱氢表雄酮水平异常",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:1501"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 177649,
+            "database_id": "ORPHA:1501",
+            "disease_name": "Adrenocortical carcinoma",
+            "qualifier": "",
+            "hpo_id": "HP:0500022",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0000152",
+    "typename": "Abnormality of head or neck",
+    "type_cname": "头部和颈部的异常",
+    "data": [
+      {
+        "id": "HP:0002745",
+        "name": "Oral leukoplakia",
+        "cname": "口腔白斑",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73510,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0002745",
+            "evidence": "PCS",
+            "frequency": "0/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0010284",
+        "name": "Intra-oral hyperpigmentation",
+        "cname": "口内色素沉着",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205861,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0010284",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      },
+      {
+        "id": "HP:0500011",
+        "name": "Moon facies",
+        "cname": "满月脸",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:96253"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 205876,
+            "database_id": "ORPHA:96253",
+            "disease_name": "Cushing disease",
+            "qualifier": "",
+            "hpo_id": "HP:0500011",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0000598",
+    "typename": "Abnormality of the ear",
+    "type_cname": "耳部异常",
+    "data": [
+      {
+        "id": "HP:0002321",
+        "name": "Vertigo",
+        "cname": "眩晕",
+        "disease": [
+          {
+            "reference": [
+              "ORPHA:3318"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 186542,
+            "database_id": "ORPHA:3318",
+            "disease_name": "Essential thrombocythemia",
+            "qualifier": "",
+            "hpo_id": "HP:0002321",
+            "evidence": "TAS",
+            "frequency": "Frequent",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "type": "HP:0025354",
+    "typename": "Abnormal cellular phenotype",
+    "type_cname": "细胞表型异常",
+    "data": [
+      {
+        "id": "HP:0031413",
+        "name": "Short telomere length",
+        "cname": "端粒缩短",
+        "disease": [
+          {
+            "reference": [
+              "PMID:30146126"
+            ],
+            "onset": {
+              "id": null,
+              "name": null
+            },
+            "id": 73500,
+            "database_id": "OMIM:618165",
+            "disease_name": "Bone marrow failure syndrome 5",
+            "qualifier": "",
+            "hpo_id": "HP:0031413",
+            "evidence": "PCS",
+            "frequency": "2/2",
+            "sex": "",
+            "modifier": "",
+            "aspect": "P"
+          }
+        ]
+      }
+    ]
+  }
+]

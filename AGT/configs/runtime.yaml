@@ -1,0 +1,305 @@
+# =========================================================
+# AGT Runtime Configuration
+# =========================================================
+# This file controls runtime execution behavior, including
+# planner, router, node execution, tools, state handling,
+# and output assembly.
+# =========================================================
+
+runtime:
+
+  name: agt_stateful_runtime
+
+  mode: stateful
+
+  branch: gene_data
+
+  fail_fast: true
+
+  max_runtime_steps: 20
+
+
+# =========================================================
+# Request Lifecycle
+# =========================================================
+
+lifecycle:
+
+  enable_bootstrap_logging: true
+
+  enable_request_id: true
+
+  enable_trace_id: true
+
+  enable_stage_timing: true
+
+
+# =========================================================
+# State Management
+# =========================================================
+
+state:
+
+  enabled: true
+
+  state_schema: state_schema
+
+  keep_raw_request: true
+
+  keep_parsed_query: true
+
+  keep_plan: true
+
+  keep_raw_results: true
+
+  keep_normalized_results: true
+
+  keep_final_output: true
+
+  persist_state: false
+
+  state_backend: memory
+
+
+# =========================================================
+# Planner Configuration
+# =========================================================
+
+planner:
+
+  enabled: true
+
+  planner_type: rule_based
+
+  allow_dynamic_task_injection: false
+
+  enable_dependency_resolution: true
+
+  enable_task_deduplication: true
+
+  enable_empty_plan_guard: true
+
+  max_tasks_per_request: 10
+
+  default_task_order:
+    - parse_query
+    - fill_slots
+    - build_plan
+    - execute_tools
+    - normalize_results
+    - assemble_output
+
+
+# =========================================================
+# Router Configuration
+# =========================================================
+
+router:
+
+  enabled: true
+
+  intent_router: true
+
+  rule_router: true
+
+  disambiguation_router: true
+
+  fallback_route: direct_gene_lookup
+
+  allow_router_override: true
+
+
+# =========================================================
+# Node Execution
+# =========================================================
+
+nodes:
+
+  receive_request_node:
+    enabled: true
+    required: true
+
+  parse_query_node:
+    enabled: true
+    required: true
+
+  fill_slots_node:
+    enabled: true
+    required: true
+
+  build_plan_node:
+    enabled: true
+    required: true
+
+  execute_tools_node:
+    enabled: true
+    required: true
+
+  normalize_results_node:
+    enabled: true
+    required: true
+
+  assemble_output_node:
+    enabled: true
+    required: true
+
+
+# =========================================================
+# Tool Execution Strategy
+# =========================================================
+
+tools:
+
+  enabled: true
+
+  execution_mode: sequential
+
+  allow_parallel_execution: false
+
+  max_parallel_tools: 4
+
+  stop_on_tool_error: true
+
+  return_partial_results: false
+
+  validate_payload_before_request: true
+
+  normalize_response_after_request: false
+
+
+# =========================================================
+# Slot Filling
+# =========================================================
+
+slot_filling:
+
+  enabled: true
+
+  require_genename: true
+
+  allow_llm_slot_fill: true
+
+  allow_rule_based_slot_fill: true
+
+  stop_if_required_slot_missing: true
+
+  required_slots:
+    - genename
+
+
+# =========================================================
+# Query Parsing
+# =========================================================
+
+query_parsing:
+
+  enabled: true
+
+  mode: hybrid
+
+  allow_llm_parsing: true
+
+  allow_rule_parsing: true
+
+  fallback_to_raw_text: true
+
+
+# =========================================================
+# Result Normalization
+# =========================================================
+
+normalization:
+
+  enabled: true
+
+  merge_multi_tool_results: true
+
+  normalize_scores: true
+
+  normalize_entities: true
+
+  normalize_evidence: true
+
+  drop_empty_results: true
+
+  keep_unknown_fields: true
+
+
+# =========================================================
+# Output Assembly
+# =========================================================
+
+output:
+
+  enabled: true
+
+  builder: gene_package_builder
+
+  response_builder: response_builder
+
+  view_builder: view_builder
+
+  include_summary: true
+
+  include_provenance: true
+
+  include_scores: true
+
+  include_raw_tool_name: true
+
+  max_items_per_section: 10
+
+
+# =========================================================
+# Memory / Cache
+# =========================================================
+
+memory:
+
+  enabled: true
+
+  cache_enabled: true
+
+  provenance_enabled: true
+
+  state_store_enabled: true
+
+  cache_ttl_seconds: 3600
+
+  cache_namespace: gene_data
+
+
+# =========================================================
+# Error Handling
+# =========================================================
+
+errors:
+
+  wrap_tool_errors: true
+
+  wrap_llm_errors: true
+
+  wrap_schema_errors: true
+
+  attach_error_code: true
+
+  return_error_trace_in_debug: true
+
+
+# =========================================================
+# Testing / Debug
+# =========================================================
+
+debug:
+
+  print_state_transitions: true
+
+  print_selected_route: true
+
+  print_task_plan: true
+
+  print_tool_execution: true
+
+  print_normalized_output: true
+
+  save_runtime_snapshot: true

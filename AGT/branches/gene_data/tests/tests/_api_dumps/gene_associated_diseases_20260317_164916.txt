@@ -1,0 +1,604 @@
+{
+  "omim": [
+    {
+      "disease": "Bone marrow failure syndrome 5",
+      "id": "OMIM:618165",
+      "inher": "AD",
+      "score": 3
+    },
+    {
+      "disease": "{Basal cell carcinoma 7}",
+      "id": "OMIM:614740",
+      "inher": "AD",
+      "score": 3
+    },
+    {
+      "disease": "{Choroid plexus papilloma}",
+      "id": "OMIM:260500",
+      "inher": "AD",
+      "score": 3
+    },
+    {
+      "disease": "Pancreatic cancer, somatic",
+      "id": "OMIM:260350",
+      "inher": "",
+      "score": 3
+    },
+    {
+      "disease": "{Osteosarcoma}",
+      "id": "OMIM:259500",
+      "inher": "SMu",
+      "score": 3
+    },
+    {
+      "disease": "{Adrenocortical carcinoma, pediatric}",
+      "id": "OMIM:202300",
+      "inher": "AD",
+      "score": 3
+    },
+    {
+      "disease": "{Glioma susceptibility 1}",
+      "id": "OMIM:137800",
+      "inher": "AD, SMu",
+      "score": 3
+    },
+    {
+      "disease": "Li-Fraumeni syndrome",
+      "id": "OMIM:151623",
+      "inher": "AD",
+      "score": 3
+    },
+    {
+      "disease": "Hepatocellular carcinoma, somatic",
+      "id": "OMIM:114550",
+      "inher": "",
+      "score": 3
+    },
+    {
+      "disease": "{Colorectal cancer}",
+      "id": "OMIM:114500",
+      "inher": "AD, SMu",
+      "score": 3
+    },
+    {
+      "disease": "Breast cancer, somatic",
+      "id": "OMIM:114480",
+      "inher": "",
+      "score": 3
+    }
+  ],
+  "panel": [
+    {
+      "phenotypes": [
+        "Myelodysplastic syndrome (MDS), Paediatric"
+      ],
+      "panel_name": "Cytopenias and congenital anaemias",
+      "panel_version": "1.122",
+      "panel_created": "2025-10-27T09:48:30.016565Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Red",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown"
+    },
+    {
+      "phenotypes": [
+        "Li-Fraumeni syndrome, OMIM:151623",
+        "Li-Fraumeni syndrome 1, MONDO:0007903"
+      ],
+      "panel_name": "Inherited predisposition to acute myeloid leukaemia (AML)",
+      "panel_version": "3.4",
+      "panel_created": "2025-06-13T11:06:30.685929Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, NOT imprinted"
+    },
+    {
+      "phenotypes": [
+        "Endocrine Cancer",
+        "Paragangliomas 1, with or without deafness, OMIM:168000",
+        "Pheochromocytoma, OMIM:171300",
+        "Carcinoid tumors, intestinal, OMIM:114900",
+        "Merkel cell carcinoma, somatic",
+        "Paraganglioma and gastric stromal sarcoma, OMIM:606864",
+        "Cowden syndrome 3, OMIM:615106"
+      ],
+      "panel_name": "Endocrine neoplasia",
+      "panel_version": "3.3",
+      "panel_created": "2023-10-26T09:50:23.037316Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Amber",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown"
+    },
+    {
+      "phenotypes": [],
+      "panel_name": "Inherited phaeochromocytoma and paraganglioma",
+      "panel_version": "1.11",
+      "panel_created": "2022-08-30T15:52:02.499876Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Red",
+      "mode_of_inheritance": ""
+    },
+    {
+      "phenotypes": [
+        "Endocrine Cancer",
+        "Paragangliomas 1, with or without deafness, OMIM:168000",
+        "Pheochromocytoma, OMIM:171300",
+        "Carcinoid tumors, intestinal, OMIM:114900",
+        "Merkel cell carcinoma, somatic",
+        "Paraganglioma and gastric stromal sarcoma, OMIM:606864",
+        "Cowden syndrome 3, OMIM:615106"
+      ],
+      "panel_name": "Multiple endocrine tumours",
+      "panel_version": "1.14",
+      "panel_created": "2022-08-30T13:54:29.899837Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, NOT imprinted"
+    },
+    {
+      "phenotypes": [
+        "Adrenocortical carcinoma",
+        "Li Fraumeni Syndrome"
+      ],
+      "panel_name": "Childhood solid tumours",
+      "panel_version": "5.8",
+      "panel_created": "2025-11-13T17:16:52.912504Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown"
+    },
+    {
+      "phenotypes": [
+        "Gastrointestinal and Colorectal Cancer",
+        "High Risk Colorectal Cancer"
+      ],
+      "panel_name": "GI tract tumours",
+      "panel_version": "1.26",
+      "panel_created": "2025-06-13T11:08:08.980869Z",
+      "entity_name": "TP53",
+      "evidence_color": null,
+      "mode_of_inheritance": ""
+    },
+    {
+      "phenotypes": [
+        "Colorectal cancer, OMIM:114500",
+        "Li-Fraumeni syndrome, OMIM:151623",
+        "Hepatocellular carcinoma, OMIM:114550",
+        "Osteosarcoma, OMIM:259500",
+        "Choroid plexus papilloma, OMIM:260500",
+        "Nasopharyngeal carcinoma, OMIM:607107",
+        "Pancreatic cancer, OMIM:260350",
+        "Adrenal cortical carcinoma, OMIM:202300",
+        "Breast cancer, OMIM:114480",
+        "{Basal cell carcinoma 7}, OMIM:614740",
+        "{Glioma susceptibility 1}, OMIM:137800",
+        "High Risk Breast Cancer",
+        "Breast and Ovarian Cancer"
+      ],
+      "panel_name": "Inherited ovarian cancer (without breast cancer)",
+      "panel_version": "4.7",
+      "panel_created": "2025-08-04T11:02:22.436010Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Red",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, NOT imprinted"
+    },
+    {
+      "phenotypes": [
+        "Li-Fraumeni syndrome, OMIM:151623"
+      ],
+      "panel_name": "Familial rhabdomyosarcoma",
+      "panel_version": "1.5",
+      "panel_created": "2022-04-07T13:49:42.111311Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown"
+    },
+    {
+      "phenotypes": [],
+      "panel_name": "Li Fraumeni Syndrome",
+      "panel_version": "1.3",
+      "panel_created": "2023-10-26T09:48:43.705058Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown"
+    },
+    {
+      "phenotypes": [
+        "Li-Fraumeni syndrome, OMIM:151623",
+        "Solitary Fibrous Tumour",
+        "Sarcoma, MONDO:0005089"
+      ],
+      "panel_name": "Sarcoma susceptibility",
+      "panel_version": "1.81",
+      "panel_created": "2024-03-12T14:45:36.660320Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, NOT imprinted"
+    },
+    {
+      "phenotypes": [
+        "Bone marrow failure syndrome 5, OMIM:618165"
+      ],
+      "panel_name": "COVID-19 research",
+      "panel_version": "1.145",
+      "panel_created": "2025-10-09T15:50:13.801524Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown"
+    },
+    {
+      "phenotypes": [
+        "Li Fraumeni Syndrome"
+      ],
+      "panel_name": "Adult solid tumours for rare disease",
+      "panel_version": "1.41",
+      "panel_created": "2025-08-04T11:01:51.659713Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown"
+    },
+    {
+      "phenotypes": [
+        "Brain, CNS, and PNS Cancer"
+      ],
+      "panel_name": "Familial Tumours Syndromes of the central & peripheral Nervous system",
+      "panel_version": "1.14",
+      "panel_created": "2022-11-08T15:10:15.808800Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, NOT imprinted"
+    },
+    {
+      "phenotypes": [
+        "Breast cancer"
+      ],
+      "panel_name": "Breast cancer pertinent cancer susceptibility",
+      "panel_version": "2.15",
+      "panel_created": "2025-10-30T14:12:36.196708Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, NOT imprinted"
+    },
+    {
+      "phenotypes": [
+        "Adult Glioma"
+      ],
+      "panel_name": "Brain cancer pertinent cancer susceptibility",
+      "panel_version": "1.4",
+      "panel_created": "2023-10-25T21:21:46.189399Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, NOT imprinted"
+    },
+    {
+      "phenotypes": [
+        "Class: Familial cancer syndrome",
+        "Li-Fraumeni syndrome",
+        "ALL, AML, MDS",
+        "Adrenal, breast, brain, and lung sarcoma, gastrointestinal cancers, Breast cancer, osteosarcoma, soft tissue sarcomas, brain tumors, adrenocortical carcinoma"
+      ],
+      "panel_name": "Haematological malignancies for rare disease",
+      "panel_version": "1.18",
+      "panel_created": "2024-04-26T11:04:52.991385Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown"
+    },
+    {
+      "phenotypes": [
+        "Bone marrow failure syndrome 5, OMIM:618165"
+      ],
+      "panel_name": "Cytopenia - NOT Fanconi anaemia",
+      "panel_version": "4.28",
+      "panel_created": "2025-10-30T12:06:13.345440Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Red",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, NOT imprinted"
+    },
+    {
+      "phenotypes": [
+        "Central conventional chondrosrcoma"
+      ],
+      "panel_name": "Skeletal dysplasia",
+      "panel_version": "8.21",
+      "panel_created": "2025-11-03T17:17:05.050913Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Red",
+      "mode_of_inheritance": "Other"
+    },
+    {
+      "phenotypes": [
+        "Class: Familial cancer syndrome",
+        "Li-Fraumeni syndrome",
+        "ALL, AML, MDS",
+        "Adrenal, breast, brain, and lung sarcoma, gastrointestinal cancers, Breast cancer, osteosarcoma, soft tissue sarcomas, brain tumors, adrenocortical carcinoma"
+      ],
+      "panel_name": "Haematological malignancies cancer susceptibility",
+      "panel_version": "4.36",
+      "panel_created": "2025-10-30T14:22:26.005953Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown"
+    },
+    {
+      "phenotypes": [
+        "Li Fraumeni Syndrome"
+      ],
+      "panel_name": "Adult solid tumours cancer susceptibility",
+      "panel_version": "2.34",
+      "panel_created": "2025-10-01T09:58:08.819402Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown"
+    },
+    {
+      "phenotypes": [
+        "Li Fraumeni Syndrome"
+      ],
+      "panel_name": "Childhood solid tumours cancer susceptibility",
+      "panel_version": "1.30",
+      "panel_created": "2025-10-13T20:26:03.102864Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, imprinted status unknown"
+    },
+    {
+      "phenotypes": [
+        "Sarcoma"
+      ],
+      "panel_name": "Sarcoma cancer susceptibility",
+      "panel_version": "1.25",
+      "panel_created": "2024-03-26T14:49:15.593827Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, NOT imprinted"
+    },
+    {
+      "phenotypes": [
+        "Colorectal cancer, OMIM:114500",
+        "Li-Fraumeni syndrome, OMIM:151623",
+        "Hepatocellular carcinoma, OMIM:114550",
+        "Osteosarcoma, OMIM:259500",
+        "Choroid plexus papilloma, OMIM:260500",
+        "Nasopharyngeal carcinoma, OMIM:607107",
+        "Pancreatic cancer, OMIM:260350",
+        "Adrenal cortical carcinoma, OMIM:202300",
+        "Breast cancer, OMIM:114480",
+        "{Basal cell carcinoma 7}, OMIM:614740",
+        "{Glioma susceptibility 1}, OMIM:137800",
+        "High Risk Breast Cancer",
+        "Breast and Ovarian Cancer"
+      ],
+      "panel_name": "Familial breast cancer",
+      "panel_version": "1.27",
+      "panel_created": "2025-08-04T10:58:58.252835Z",
+      "entity_name": "TP53",
+      "evidence_color": "Expert Review Green",
+      "mode_of_inheritance": "MONOALLELIC, autosomal or pseudoautosomal, NOT imprinted"
+    }
+  ],
+  "G2P": [
+    {
+      "g2p_id": "G2P01830",
+      "gene_symbol": "TP53",
+      "disease_name": "TP53-related Li-Fraumeni syndrome",
+      "disease_mim": "151623",
+      "allelic_requirement": "monoallelic_autosomal",
+      "confidence": "definitive",
+      "molecular_mechanism": "loss of function",
+      "panel": "Cancer"
+    }
+  ],
+  "clingen": [
+    {
+      "id": 2716,
+      "evidence": "Definitive",
+      "disease_curie": "MONDO:0018875",
+      "disease_name": "Li-Fraumeni syndrome",
+      "submitted_run_date": "2024-03-23T01:00:00",
+      "report_url": "https://search.clinicalgenome.org/kb/gene-validity/CGGV:assertion_78494aba-bb52-4b33-bf1d-ebbb5374df4b-2024-03-22T170000.000Z",
+      "inheritance_models": "AD"
+    }
+  ],
+  "gencc": [
+    {
+      "data": [
+        {
+          "id": 74657,
+          "evidence": "Strong",
+          "submitted_run_date": "2021-03-31",
+          "uuid": "GENCC_000104-HGNC_11998-MONDO_0005089-HP_0000006-GENCC_100002"
+        }
+      ],
+      "gene_symbol": "TP53",
+      "gene_curie": "HGNC:11998",
+      "disease_name": "sarcoma",
+      "c_name": "肉瘤",
+      "inheritance_models": "HP:0000006",
+      "disease_curie": "MONDO:0005089",
+      "disease_original_curie": "MONDO:0005089",
+      "classification_curie": "GENCC:100002",
+      "submitted_as_notes": "",
+      "inheritance_models_name": "Autosomal dominant inheritance",
+      "inheritance_models_cname": "常染色体显性遗传",
+      "inheritance_models_code": "AD"
+    },
+    {
+      "data": [
+        {
+          "id": 94471,
+          "evidence": "Moderate",
+          "submitted_run_date": "2025-01-17",
+          "uuid": "GENCC_000101-HGNC_11998-OMIM_114500-HP_0000006-GENCC_100003"
+        }
+      ],
+      "gene_symbol": "TP53",
+      "gene_curie": "HGNC:11998",
+      "disease_name": "colorectal cancer",
+      "c_name": "结肠直肠癌",
+      "inheritance_models": "HP:0000006",
+      "disease_curie": "MONDO:0005575",
+      "disease_original_curie": "OMIM:114500",
+      "classification_curie": "GENCC:100003",
+      "submitted_as_notes": "",
+      "inheritance_models_name": "Autosomal dominant inheritance",
+      "inheritance_models_cname": "常染色体显性遗传",
+      "inheritance_models_code": "AD"
+    },
+    {
+      "data": [
+        {
+          "id": 85370,
+          "evidence": "Definitive",
+          "submitted_run_date": "2021-09-28",
+          "uuid": "GENCC_000101-HGNC_11998-MONDO_0007254-HP_0000006-GENCC_100001"
+        }
+      ],
+      "gene_symbol": "TP53",
+      "gene_curie": "HGNC:11998",
+      "disease_name": "breast cancer",
+      "c_name": "乳腺癌",
+      "inheritance_models": "HP:0000006",
+      "disease_curie": "MONDO:0007254",
+      "disease_original_curie": "MONDO:0007254",
+      "classification_curie": "GENCC:100001",
+      "submitted_as_notes": "",
+      "inheritance_models_name": "Autosomal dominant inheritance",
+      "inheritance_models_cname": "常染色体显性遗传",
+      "inheritance_models_code": "AD"
+    },
+    {
+      "data": [
+        {
+          "id": 74727,
+          "evidence": "Strong",
+          "submitted_run_date": "2021-03-31",
+          "uuid": "GENCC_000104-HGNC_11998-OMIM_151623-HP_0000006-GENCC_100002"
+        },
+        {
+          "id": 85371,
+          "evidence": "Definitive",
+          "submitted_run_date": "2021-09-28",
+          "uuid": "GENCC_000101-HGNC_11998-OMIM_151623-HP_0000006-GENCC_100001"
+        }
+      ],
+      "gene_symbol": "TP53",
+      "gene_curie": "HGNC:11998",
+      "disease_name": "Li-Fraumeni syndrome 1",
+      "c_name": "Li-Fraumeni综合征",
+      "inheritance_models": "HP:0000006",
+      "disease_curie": "MONDO:0007903",
+      "disease_original_curie": "OMIM:151623",
+      "classification_curie": "GENCC:100002",
+      "submitted_as_notes": "",
+      "inheritance_models_name": "Autosomal dominant inheritance",
+      "inheritance_models_cname": "常染色体显性遗传",
+      "inheritance_models_code": "AD"
+    },
+    {
+      "data": [
+        {
+          "id": 85372,
+          "evidence": "Strong",
+          "submitted_run_date": "2021-09-28",
+          "uuid": "GENCC_000101-HGNC_11998-OMIM_202300-HP_0000006-GENCC_100002"
+        }
+      ],
+      "gene_symbol": "TP53",
+      "gene_curie": "HGNC:11998",
+      "disease_name": "adrenocortical carcinoma, hereditary",
+      "c_name": "肾上腺皮质癌，遗传性",
+      "inheritance_models": "HP:0000006",
+      "disease_curie": "MONDO:0008734",
+      "disease_original_curie": "OMIM:202300",
+      "classification_curie": "GENCC:100002",
+      "submitted_as_notes": "",
+      "inheritance_models_name": "Autosomal dominant inheritance",
+      "inheritance_models_cname": "常染色体显性遗传",
+      "inheritance_models_code": "AD"
+    },
+    {
+      "data": [
+        {
+          "id": 80527,
+          "evidence": "Supportive",
+          "submitted_run_date": "2021-09-14",
+          "uuid": "GENCC_000110-HGNC_11998-Orphanet_251899-HP_0000006-GENCC_100009"
+        }
+      ],
+      "gene_symbol": "TP53",
+      "gene_curie": "HGNC:11998",
+      "disease_name": "choroid plexus carcinoma",
+      "c_name": "脉络丛癌",
+      "inheritance_models": "HP:0000006",
+      "disease_curie": "MONDO:0016718",
+      "disease_original_curie": "Orphanet:251899",
+      "classification_curie": "GENCC:100009",
+      "submitted_as_notes": "",
+      "inheritance_models_name": "Autosomal dominant inheritance",
+      "inheritance_models_cname": "常染色体显性遗传",
+      "inheritance_models_code": "AD"
+    },
+    {
+      "data": [
+        {
+          "id": 76323,
+          "evidence": "Strong",
+          "submitted_run_date": "2023-11-30",
+          "uuid": "GENCC_000106-HGNC_11998-OMIM_151623-HP_0000006-GENCC_100002"
+        },
+        {
+          "id": 80526,
+          "evidence": "Supportive",
+          "submitted_run_date": "2021-09-14",
+          "uuid": "GENCC_000110-HGNC_11998-Orphanet_524-HP_0000006-GENCC_100009"
+        },
+        {
+          "id": 87319,
+          "evidence": "Definitive",
+          "submitted_run_date": "2025-07-02",
+          "uuid": "GENCC_000112-HGNC_11998-OMIM_151623-HP_0000006-GENCC_100001"
+        },
+        {
+          "id": 93899,
+          "evidence": "Definitive",
+          "submitted_run_date": "2024-04-21",
+          "uuid": "GENCC_000102-HGNC_11998-MONDO_0018875-HP_0000006-GENCC_100001"
+        }
+      ],
+      "gene_symbol": "TP53",
+      "gene_curie": "HGNC:11998",
+      "disease_name": "Li-Fraumeni syndrome",
+      "c_name": "Li-Fraumeni综合症",
+      "inheritance_models": "HP:0000006",
+      "disease_curie": "MONDO:0018875",
+      "disease_original_curie": "OMIM:151623",
+      "classification_curie": "GENCC:100002",
+      "submitted_as_notes": "",
+      "inheritance_models_name": "Autosomal dominant inheritance",
+      "inheritance_models_cname": "常染色体显性遗传",
+      "inheritance_models_code": "AD"
+    },
+    {
+      "data": [
+        {
+          "id": 85373,
+          "evidence": "Moderate",
+          "submitted_run_date": "2025-01-17",
+          "uuid": "GENCC_000101-HGNC_11998-OMIM_618165-HP_0000006-GENCC_100003"
+        }
+      ],
+      "gene_symbol": "TP53",
+      "gene_curie": "HGNC:11998",
+      "disease_name": "bone marrow failure syndrome 5",
+      "c_name": "骨髓衰竭综合征",
+      "inheritance_models": "HP:0000006",
+      "disease_curie": "MONDO:0032573",
+      "disease_original_curie": "OMIM:618165",
+      "classification_curie": "GENCC:100003",
+      "submitted_as_notes": "",
+      "inheritance_models_name": "Autosomal dominant inheritance",
+      "inheritance_models_cname": "常染色体显性遗传",
+      "inheritance_models_code": "AD"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "clingen": [
+    {
+      "Triplosensitivity_Description": "No Evidence for Triplosensitivity",
+      "Haploinsufficiency_Description": "Sufficient Evidence for Haploinsufficiency",
+      "Triplosensitivity_Score": 0,
+      "Haploinsufficiency_Score": 3
+    }
+  ],
+  "decipher": [
+    {
+      "HI_score": "0.2%"
+    }
+  ],
+  "gnomad": [
+    {
+      "id": 4444,
+      "gene": "TP53",
+      "pLI": 0.53235,
+      "oe_syn_upper": 1.272,
+      "oe_syn_lower": 0.909,
+      "oe_lof_upper": 0.469,
+      "oe_lof_lower": 0.1,
+      "oe_mis_upper": 0.924,
+      "oe_mis_lower": 0.728,
+      "obs_het_lof": 8,
+      "obs_hom_lof": 0,
+      "syn_z": -0.54438,
+      "mis_z": 0.98255,
+      "lof_z": 3.2571
+    }
+  ]
+}

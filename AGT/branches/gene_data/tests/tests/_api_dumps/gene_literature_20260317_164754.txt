@@ -1,0 +1,1933 @@
+{
+  "count": 36814,
+  "active_x": [
+    1999,
+    2006,
+    2007,
+    2011,
+    2013,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "active_y": [
+    6,
+    6,
+    1,
+    6,
+    7,
+    6,
+    6,
+    13,
+    12,
+    34,
+    1318,
+    3472,
+    6450,
+    4334,
+    4225,
+    16343,
+    575
+  ],
+  "disease_x": [
+    "乳腺癌",
+    "结直肠癌【CRC】",
+    "胰腺癌",
+    "肝癌",
+    "Li-Fraumeni 综合征【LFS】"
+  ],
+  "disease_y": [
+    3793,
+    2405,
+    1138,
+    1100,
+    756
+  ],
+  "diseaselist": [
+    {
+      "cname": "乳腺癌",
+      "name": "{Breast Cancer, Invasive Ductal}",
+      "count": 3793
+    },
+    {
+      "cname": "结直肠癌【CRC】",
+      "name": "{?Colorectal Cancer, Susceptibility To}",
+      "count": 2405
+    },
+    {
+      "cname": "胰腺癌",
+      "name": "Pancreatic Carcinoma, Somatic",
+      "count": 1138
+    },
+    {
+      "cname": "肝癌",
+      "name": "Hepatocellular Carcinoma, Somatic",
+      "count": 1100
+    },
+    {
+      "cname": "Li-Fraumeni 综合征【LFS】",
+      "name": "Li-Fraumeni Syndrome",
+      "count": 756
+    }
+  ],
+  "items": [
+    {
+      "MedlineCitation": {
+        "PMID": "41751593",
+        "Article": {
+          "Journal": {
+            "ISSN": "2073-4425",
+            "Title": "Genes",
+            "JournalIssue": {
+              "Issue": "2",
+              "Volume": "17",
+              "PubDate": {
+                "Day": "09",
+                "Year": "2026",
+                "Month": "Feb"
+              }
+            },
+            "ISOAbbreviation": "Genes (Basel)"
+          },
+          "Language": [
+            "eng"
+          ],
+          "AuthorList": [
+            {
+              "ForeName": "Miguel",
+              "Initials": "M",
+              "LastName": "Carnero-Gregorio",
+              "Identifier": [
+                "0000-0001-8902-1024"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Pathology, Hospital Universitario de Gran Canaria Dr. Negrín, 35010 Las Palmas de Gran Canaria, Spain."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Fundacion Vithas, Grupo Hospitalario Vithas, Principe de Vergara 109, 28002 Madrid, Spain."
+                }
+              ]
+            },
+            {
+              "ForeName": "Enzo",
+              "Initials": "E",
+              "LastName": "Perera-Gordo",
+              "Identifier": [
+                "0009-0007-4826-2674"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Pathology, Hospital Universitario de Gran Canaria Dr. Negrín, 35010 Las Palmas de Gran Canaria, Spain."
+                }
+              ]
+            },
+            {
+              "ForeName": "Vanesa",
+              "Initials": "V",
+              "LastName": "de la Peña-Castro",
+              "Identifier": [
+                "0009-0009-0924-3846"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Fundación Canaria Instituto de Investigación Sanitaria de Canarias, 35012 Las Palmas de Gran Canaria, Spain."
+                }
+              ]
+            },
+            {
+              "ForeName": "Antonio",
+              "Initials": "A",
+              "LastName": "Fernández-Gómez",
+              "Identifier": [
+                "0009-0007-2995-574X"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Pathology, Hospital Universitario de Gran Canaria Dr. Negrín, 35010 Las Palmas de Gran Canaria, Spain."
+                }
+              ]
+            },
+            {
+              "ForeName": "Carmen",
+              "Initials": "C",
+              "LastName": "Rodríguez-Cerdeira",
+              "Identifier": [
+                "0000-0001-9939-0771"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Fundacion Vithas, Grupo Hospitalario Vithas, Principe de Vergara 109, 28002 Madrid, Spain."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Dermatology Department, Grupo Hospitalario (CMQ Concheiro), Manuel Olivie 11, 36203 Vigo, Spain."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Health Sciences, Campus of Vigo, University of Vigo, As Lagoas, 36310 Vigo, Spain."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "European Women's Dermatologic and Venereologic Society (EWDVS), 36700 Tui, Spain."
+                }
+              ]
+            }
+          ],
+          "ArticleDate": [
+            {
+              "Day": "09",
+              "Year": "2026",
+              "Month": "02"
+            }
+          ],
+          "AbstractText": [
+            "Next-generation sequencing (NGS) has become the standard of care for identifying actionable genomic alterations in non-small cell lung cancer (NSCLC). This study aims to describe the clinicopathological characteristics and genomic landscape of a non-selected cohort of NSCLC patients from the Canary Islands (Spain), analyzed during the first two years of our Molecular Diagnosis Unit's operation.",
+            "We conducted an observational, retrospective study including 448 tumors from 446 patients diagnosed between March 2023 and March 2025. Genomic profiling was performed using amplicon-based NGS panels (Oncomine™ Focus and Precision Assays) on semiconductor sequencing platforms to detect single-nucleotide variants (SNVs), indels, copy number alterations (CNAs), and gene fusions from DNA and RNA.",
+            "Actionable alterations were identified in 55.1% of tumors. The most prevalent alterations were found in <i>TP53</i> (29.5%), <i>KRAS</i> (27.2%), and <i>EGFR</i> (14.1%), with <i>KRAS</i> G12C being the most frequent variant. Stratified analysis revealed a high prevalence of <i>ALK</i> fusions in patients < 50 years (33.3%). Crucially, and in stark contrast with traditional exclusion criteria, 54.0% of <i>EGFR</i> mutations and 50.0% of <i>ALK</i> fusions were detected in patients with a history of smoking. Concomitant alterations were observed in 34.8% of cases, with <i>TP53</i> being the most common co-mutation partner.",
+            "Our real-world data confirm the feasibility and clinical value of routine NGS testing for NSCLC. The findings highlight specific genomic patterns in this population and demonstrate that smoking status should not preclude comprehensive molecular testing for canonical drivers."
+          ],
+          "ArticleTitle": "Genomic Profile of Non-Small Cell Lung Cancer in a Spanish Cohort: A 2-Year Descriptive Study Using Next-Generation Sequencing.",
+          "PublicationTypeList": [
+            "Journal Article"
+          ],
+          "CopyrightInformation": ""
+        },
+        "OtherID": [],
+        "DateRevised": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "KeywordList": [
+          [
+            "ALK",
+            "EGFR",
+            "KRAS",
+            "co-mutations",
+            "gene fusions",
+            "genomic profiling",
+            "next-generation sequencing",
+            "non-small cell lung cancer",
+            "targeted therapy"
+          ]
+        ],
+        "DateCompleted": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "InvestigatorList": [],
+        "MedlineJournalInfo": {
+          "Country": "Switzerland",
+          "MedlineTA": "Genes (Basel)",
+          "ISSNLinking": "2073-4425",
+          "NlmUniqueID": "101551097"
+        }
+      },
+      "PubmedData": {
+        "DOI": "10.3390/genes17020209",
+        "PMC": "PMC12940961"
+      },
+      "id": 41751593,
+      "PublicationStatus": "epublish",
+      "PubDate": "2026-03-01",
+      "JournalTitle": "Genes (Basel)",
+      "JournalTitle_All": "Genes",
+      "impact_factor": 0.0
+    },
+    {
+      "MedlineCitation": {
+        "PMID": "41751756",
+        "Article": {
+          "Journal": {
+            "ISSN": "1422-0067",
+            "Title": "International journal of molecular sciences",
+            "JournalIssue": {
+              "Issue": "4",
+              "Volume": "27",
+              "PubDate": {
+                "Day": "07",
+                "Year": "2026",
+                "Month": "Feb"
+              }
+            },
+            "ISOAbbreviation": "Int J Mol Sci"
+          },
+          "Language": [
+            "eng"
+          ],
+          "GrantList": [
+            {
+              "Agency": "Deanship of Scientific, King Saud University",
+              "Country": "",
+              "GrantID": "RSPD2025R718"
+            }
+          ],
+          "AuthorList": [
+            {
+              "ForeName": "Anis Ahamed",
+              "Initials": "AA",
+              "LastName": "Nazeer",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Botany and Microbiology, College of Science, King Saud University, P.O. Box 2455, Riyadh 11451, Saudi Arabia."
+                }
+              ]
+            },
+            {
+              "ForeName": "Ahmed E",
+              "Initials": "AE",
+              "LastName": "Al-Sabri",
+              "Identifier": [
+                "0000-0001-8692-5730"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Botany and Microbiology, College of Science, King Saud University, P.O. Box 2455, Riyadh 11451, Saudi Arabia."
+                }
+              ]
+            },
+            {
+              "ForeName": "Salah N",
+              "Initials": "SN",
+              "LastName": "Sorrori",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Plant Production Department, College of Food and Agriculture Sciences, King Saud University, Riyadh 13362, Saudi Arabia."
+                }
+              ]
+            },
+            {
+              "ForeName": "Ibrahim A",
+              "Initials": "IA",
+              "LastName": "Arif",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Botany and Microbiology, College of Science, King Saud University, P.O. Box 2455, Riyadh 11451, Saudi Arabia."
+                }
+              ]
+            }
+          ],
+          "ArticleDate": [
+            {
+              "Day": "07",
+              "Year": "2026",
+              "Month": "02"
+            }
+          ],
+          "AbstractText": [
+            "Chronic Obstructive Pulmonary Disease (COPD) is a complex inflammatory lung condition characterized by oxidative stress, changes in airway structure, and gradually worsening airflow blockage. Existing treatments offer only symptomatic management, emphasizing the need for multi-target therapeutic interventions. This study employed a combined approach of network pharmacology and molecular docking to investigate the therapeutic effects of bioactive compounds derived from <i>Cladophora glomerata</i> on COPD. Disease-associated genes were collected from GeneCards, Online Mendelian Inheritance in Man (OMIM), and National Center for Biotechnology Information (NCBI), while compounds from <i>C. glomerata</i> and their predicted molecular targets were obtained from SwissTargetPrediction. A cross-comparison of targets related to compounds and diseases revealed nine common genes, among which three central genes <i>TP53, CASP8</i>, and <i>EGFR</i> were identified using protein-protein interaction (PPI) network analysis. Analysis of gene-disease interactions highlighted Tumor Protein p53 (<i>TP53</i>) and Epidermal Growth Factor Receptor (<i>EGFR</i>) as major regulatory targets. GeneMANIA-based functional and co-expression analysis revealed predominant physical interactions (77.64%) and co-expression relationships (8.01%), highlighting strong functional connectivity among the identified genes. Molecular docking further confirmed that <i>C. glomerata</i> derived compounds, particularly Quinoline, 1,2,3,4-tetrahydro-1-((2-phenylcyclopropyl)sulfonyl)-, trans- (<b>Pubchem ID: 91709903</b>) (-7.5 kcal/mol) and1,2,4-Oxadiazole, 3-(1,3-benzodioxol-5-yl)-5-[(4-iodo-1H-pyrazol-1-yl)methyl]- (<b>Pubchem ID: 5301194</b>) (-7.3 kcal/mol), exhibit favorable predicted binding affinities toward EGFR and TP53 in molecular docking analysis. Overall, these insights suggest that <i>Cladophora glomerata</i> compounds may modulate key COPD-related pathways through multi-target interactions, providing a scientific basis for future experimental studies and the development of marine-derived therapeutic agents for COPD management."
+          ],
+          "ArticleTitle": "Integrated Network Pharmacology and Molecular Docking Uncover Multi-Target Actions of <i>Cladophora glomerata</i>-Derived Compounds Against Chronic Obstructive Pulmonary Disease.",
+          "PublicationTypeList": [
+            "Journal Article"
+          ],
+          "CopyrightInformation": ""
+        },
+        "OtherID": [],
+        "DateRevised": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "KeywordList": [
+          [
+            "COPD",
+            "Cladophora glomerata",
+            "EGFR",
+            "TP53",
+            "molecular docking",
+            "network pharmacology"
+          ]
+        ],
+        "DateCompleted": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "InvestigatorList": [],
+        "MedlineJournalInfo": {
+          "Country": "Switzerland",
+          "MedlineTA": "Int J Mol Sci",
+          "ISSNLinking": "1422-0067",
+          "NlmUniqueID": "101092791"
+        }
+      },
+      "PubmedData": {
+        "DOI": "10.3390/ijms27041619",
+        "PMC": "PMC12940951"
+      },
+      "id": 41751756,
+      "PublicationStatus": "epublish",
+      "PubDate": "2026-03-01",
+      "JournalTitle": "Int J Mol Sci",
+      "JournalTitle_All": "International journal of molecular sciences",
+      "impact_factor": 0.0
+    },
+    {
+      "MedlineCitation": {
+        "PMID": "41751574",
+        "Article": {
+          "Journal": {
+            "ISSN": "2073-4425",
+            "Title": "Genes",
+            "JournalIssue": {
+              "Issue": "2",
+              "Volume": "17",
+              "PubDate": {
+                "Day": "03",
+                "Year": "2026",
+                "Month": "Feb"
+              }
+            },
+            "ISOAbbreviation": "Genes (Basel)"
+          },
+          "Language": [
+            "eng"
+          ],
+          "GrantList": [
+            {
+              "Agency": "Ministerio de Ciencia, Innovación y Universidades",
+              "Country": "",
+              "GrantID": "PID2024-160318OB-I00"
+            }
+          ],
+          "AuthorList": [
+            {
+              "ForeName": "Ignacio",
+              "Initials": "I",
+              "LastName": "Garach",
+              "Identifier": [
+                "0009-0006-6618-7949"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Computer Engineering, Automation and Robotics, CITIC, University of Granada, 18071 Granada, Spain."
+                }
+              ]
+            },
+            {
+              "ForeName": "Nerea",
+              "Initials": "N",
+              "LastName": "Hernandez",
+              "Identifier": [
+                "0009-0009-4150-1585"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Computer Engineering, Automation and Robotics, CITIC, University of Granada, 18071 Granada, Spain."
+                }
+              ]
+            },
+            {
+              "ForeName": "Luis J",
+              "Initials": "LJ",
+              "LastName": "Herrera",
+              "Identifier": [
+                "0000-0003-3220-9389"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Computer Engineering, Automation and Robotics, CITIC, University of Granada, 18071 Granada, Spain."
+                }
+              ]
+            },
+            {
+              "ForeName": "Francisco M",
+              "Initials": "FM",
+              "LastName": "Ortuño",
+              "Identifier": [
+                "0000-0001-7424-1753"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Computer Engineering, Automation and Robotics, CITIC, University of Granada, 18071 Granada, Spain."
+                }
+              ]
+            },
+            {
+              "ForeName": "Ignacio",
+              "Initials": "I",
+              "LastName": "Rojas",
+              "Identifier": [
+                "0000-0002-1033-5635"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Computer Engineering, Automation and Robotics, CITIC, University of Granada, 18071 Granada, Spain."
+                }
+              ]
+            }
+          ],
+          "ArticleDate": [
+            {
+              "Day": "03",
+              "Year": "2026",
+              "Month": "02"
+            }
+          ],
+          "AbstractText": [
+            "<b>Background/Objectives</b>: Hepatocellular carcinoma (HCC) shows marked molecular and histopathological heterogeneity. Among the alterations most strongly associated with clinical outcome are mutations in <i>TP53</i> and <i>CTNNB1</i>, as well as the presence of microvascular invasion (MVI). Although these factors are well established as prognostic indicators, how their molecular effects relate to tumor morphology remains unclear. In this work, we studied transcriptomic changes linked to <i>TP53</i> and <i>CTNNB1</i> mutational status and to MVI, and examined whether these changes are reflected in routine histology. <b>Methods</b>: RNA sequencing data from HCC samples annotated for mutations and vascular invasion were analyzed using differential expression analysis combined with machine learning-based feature selection to characterize the underlying transcriptional programs. In parallel, we trained a weakly supervised multitask deep learning model on hematoxylin and eosin-stained whole-slide images using slide-level labels only, without spatial annotations, to assess whether these features could be inferred from global histological patterns. <b>Results</b>: Distinct gene expression profiles were observed for <i>TP53</i>-mutated, <i>CTNNB1</i>-mutated, and MVI-positive tumors, involving pathways related to proliferation, metabolism, and invasion. Image-based models were able to capture morphological patterns associated with these states, achieving above-random discrimination with variable performance across tasks. <b>Conclusions</b>: Taken together, these results support the existence of coherent biological programs underlying key risk determinants in HCC and indicate that their phenotypic effects are, at least in part, detectable in routine histopathology. This provides a rationale for integrative morpho-molecular approaches to risk assessment in HCC."
+          ],
+          "ArticleTitle": "Integrated Transcriptomic and Histological Analysis of TP53/CTNNB1 Mutations and Microvascular Invasion in Hepatocellular Carcinoma.",
+          "PublicationTypeList": [
+            "Journal Article"
+          ],
+          "CopyrightInformation": ""
+        },
+        "OtherID": [],
+        "DateRevised": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "KeywordList": [
+          [
+            "CTNNB1",
+            "RNA-seq",
+            "TP53",
+            "WSI",
+            "hepatocellular carcinoma (HCC)",
+            "liver cancer",
+            "vascular invasion"
+          ]
+        ],
+        "DateCompleted": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "InvestigatorList": [],
+        "MedlineJournalInfo": {
+          "Country": "Switzerland",
+          "MedlineTA": "Genes (Basel)",
+          "ISSNLinking": "2073-4425",
+          "NlmUniqueID": "101551097"
+        }
+      },
+      "PubmedData": {
+        "DOI": "10.3390/genes17020190",
+        "PMC": "PMC12940783"
+      },
+      "id": 41751574,
+      "PublicationStatus": "epublish",
+      "PubDate": "2026-03-01",
+      "JournalTitle": "Genes (Basel)",
+      "JournalTitle_All": "Genes",
+      "impact_factor": 0.0
+    },
+    {
+      "MedlineCitation": {
+        "PMID": "41751575",
+        "Article": {
+          "Journal": {
+            "ISSN": "2073-4425",
+            "Title": "Genes",
+            "JournalIssue": {
+              "Issue": "2",
+              "Volume": "17",
+              "PubDate": {
+                "Day": "03",
+                "Year": "2026",
+                "Month": "Feb"
+              }
+            },
+            "ISOAbbreviation": "Genes (Basel)"
+          },
+          "Language": [
+            "eng"
+          ],
+          "GrantList": [
+            {
+              "Agency": "Committee of Science of the Ministry of Science and Higher Education of the Republic of Kazakhstan",
+              "Country": "",
+              "GrantID": "BR27199517"
+            }
+          ],
+          "AuthorList": [
+            {
+              "ForeName": "Dauren",
+              "Initials": "D",
+              "LastName": "Botbayev",
+              "Identifier": [
+                "0000-0002-3161-5468"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Chemical and Biochemical Engineering, Geology and Oil-Gas Business Institute Named After K. Turyssov, Satbayev University, Almaty 050043, Kazakhstan."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Structural and Functional Genomics Laboratory of M.A. Aitkhozhin Institute of Molecular Biology and Biochemistry, Almaty 050012, Kazakhstan."
+                }
+              ]
+            },
+            {
+              "ForeName": "Kamalidin",
+              "Initials": "K",
+              "LastName": "Sharipov",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Structural and Functional Genomics Laboratory of M.A. Aitkhozhin Institute of Molecular Biology and Biochemistry, Almaty 050012, Kazakhstan."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Biochemistry, Asfendiyarov Kazakh National Medical University, Almaty 050000, Kazakhstan."
+                }
+              ]
+            },
+            {
+              "ForeName": "Ayaz",
+              "Initials": "A",
+              "LastName": "Belkozhayev",
+              "Identifier": [
+                "0000-0001-7429-4994"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Chemical and Biochemical Engineering, Geology and Oil-Gas Business Institute Named After K. Turyssov, Satbayev University, Almaty 050043, Kazakhstan."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Structural and Functional Genomics Laboratory of M.A. Aitkhozhin Institute of Molecular Biology and Biochemistry, Almaty 050012, Kazakhstan."
+                }
+              ]
+            },
+            {
+              "ForeName": "Bakhytzhan",
+              "Initials": "B",
+              "LastName": "Alzhanuly",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Structural and Functional Genomics Laboratory of M.A. Aitkhozhin Institute of Molecular Biology and Biochemistry, Almaty 050012, Kazakhstan."
+                }
+              ]
+            },
+            {
+              "ForeName": "Ulbossyn",
+              "Initials": "U",
+              "LastName": "Yerkinbek",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Biology, Faculty of Natural Sciences and Geography, Abai Kazakh National Pedagogical University, Almaty 050010, Kazakhstan."
+                }
+              ]
+            },
+            {
+              "ForeName": "Daulet",
+              "Initials": "D",
+              "LastName": "Sharipov",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "National Laboratory Astana, Nazarbayev University, Astana 010000, Kazakhstan."
+                }
+              ]
+            },
+            {
+              "ForeName": "Alexandr",
+              "Initials": "A",
+              "LastName": "Gulyayev",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Ministry of Health of the Republic of Kazakhstan, Research Institute of Balneology and Medical Rehabilitation, Astana 010000, Kazakhstan."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Laboratory of Drug Discovery and Development, Nazarbayev University, Astana 010000, Kazakhstan."
+                }
+              ]
+            },
+            {
+              "ForeName": "Sayagul",
+              "Initials": "S",
+              "LastName": "Kairgeldina",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Ministry of Health of the Republic of Kazakhstan, Research Institute of Balneology and Medical Rehabilitation, Astana 010000, Kazakhstan."
+                }
+              ]
+            },
+            {
+              "ForeName": "Kanat",
+              "Initials": "K",
+              "LastName": "Tekebayev",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Ministry of Health of the Republic of Kazakhstan, Research Institute of Balneology and Medical Rehabilitation, Astana 010000, Kazakhstan."
+                }
+              ]
+            },
+            {
+              "ForeName": "Gulnur",
+              "Initials": "G",
+              "LastName": "Zhunussova",
+              "Identifier": [
+                "0000-0001-8642-9577"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Laboratory of Molecular Genetics, Institute of Genetics and Physiology, Almaty 050060, Kazakhstan."
+                }
+              ]
+            },
+            {
+              "ForeName": "Madina",
+              "Initials": "M",
+              "LastName": "Baurzhan",
+              "Identifier": [
+                "0000-0003-1244-8673"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Ministry of Health of the Republic of Kazakhstan, Research Institute of Balneology and Medical Rehabilitation, Astana 010000, Kazakhstan."
+                }
+              ]
+            }
+          ],
+          "ArticleDate": [
+            {
+              "Day": "03",
+              "Year": "2026",
+              "Month": "02"
+            }
+          ],
+          "AbstractText": [
+            "<b>Background</b>: Interindividual radiosensitivity is largely driven by genetic regulation of DNA damage recognition, repair, and cell-cycle control. <i>TP53</i> and <i>CDKN1A</i> (<i>p21</i>) are key genomic markers associated with differential responses to ionizing radiation. <b>Methods</b>: This study investigated eight functional SNP markers across several key genes involved in DNA damage responses and cellular stress regulation, including <i>TP53, CDKN1A/p21, APC, VEGF, XPD,</i> and <i>RAD51</i>, in occupational groups exposed to chronic low-dose ionizing radiation at the Stepnogorsk Mining Chemical Combine and the Balkashinskoye uranium deposit. Genotyping was performed using PCR-based assays followed by restriction fragment length polymorphism (RFLP) analysis. Allele and genotype frequencies were compared between radiation-exposed workers and matched controls within Kazakh and Russian ethnic subgroups. Statistical differences were assessed using χ<sup>2</sup> tests, and associations with radioresistance were interpreted based on established functional characteristics of each polymorphism. <b>Results</b>: Four SNPs showed significant allele and genotype frequency shifts in radiation-exposed populations. The <i>TP53</i> intron 3 insertion allele, <i>TP53</i> intron 6 A allele, <i>TP53</i> Pro72 (C) allele, and p21 codon 31 A allele were consistently enriched among exposed individuals. The strongest deviations were observed in Russian workers from Stepnogorsk (<i>p</i> < 0.01). These alleles are functionally associated with enhanced DNA repair efficiency, modified apoptotic responses, and strengthened cell-cycle checkpoint regulation. <b>Conclusions</b>: Significant enrichment of radioresistance-associated <i>TP53</i> and <i>CDKN1A</i> (p21) variants was observed in uranium industry workers chronically exposed to low-to-moderate ionizing radiation. The observed patterns support a polygenic model of adaptive responses and emphasize the importance of genetic background in determining individual radiosensitivity under occupational exposure conditions."
+          ],
+          "ArticleTitle": "Genetic Determinants of Radiosensitivity: Evidence of Radioresistance-Associated SNP Enrichment in Occupational Workers Chronically Exposed to Low-Dose Radiation.",
+          "PublicationTypeList": [
+            "Journal Article"
+          ],
+          "CopyrightInformation": ""
+        },
+        "OtherID": [],
+        "DateRevised": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "KeywordList": [
+          [
+            "DNA damage response",
+            "TP53",
+            "chronic radiation exposure",
+            "p21",
+            "radiogenomics",
+            "radioresistance"
+          ]
+        ],
+        "DateCompleted": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "InvestigatorList": [],
+        "MedlineJournalInfo": {
+          "Country": "Switzerland",
+          "MedlineTA": "Genes (Basel)",
+          "ISSNLinking": "2073-4425",
+          "NlmUniqueID": "101551097"
+        }
+      },
+      "PubmedData": {
+        "DOI": "10.3390/genes17020191",
+        "PMC": "PMC12940297"
+      },
+      "id": 41751575,
+      "PublicationStatus": "epublish",
+      "PubDate": "2026-03-01",
+      "JournalTitle": "Genes (Basel)",
+      "JournalTitle_All": "Genes",
+      "impact_factor": 0.0
+    },
+    {
+      "MedlineCitation": {
+        "PMID": "41751601",
+        "Article": {
+          "Journal": {
+            "ISSN": "2073-4425",
+            "Title": "Genes",
+            "JournalIssue": {
+              "Issue": "2",
+              "Volume": "17",
+              "PubDate": {
+                "Day": "10",
+                "Year": "2026",
+                "Month": "Feb"
+              }
+            },
+            "ISOAbbreviation": "Genes (Basel)"
+          },
+          "Language": [
+            "eng"
+          ],
+          "AuthorList": [
+            {
+              "ForeName": "Andrea",
+              "Initials": "A",
+              "LastName": "Duminuco",
+              "Identifier": [
+                "0000-0002-9510-4755"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Hematology with BMT Unit, A.O.U. Policlinico \"G. Rodolico-S. Marco\", 95123 Catania, Italy."
+                }
+              ]
+            },
+            {
+              "ForeName": "Silvia Rita",
+              "Initials": "SR",
+              "LastName": "Vitale",
+              "Identifier": [
+                "0000-0002-7948-3580"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Center of Experimental Oncology and Hematology, A.O.U. Policlinico \"G. Rodolico-S. Marco\", 95123 Catania, Italy."
+                }
+              ]
+            },
+            {
+              "ForeName": "Antonella",
+              "Initials": "A",
+              "LastName": "Nardo",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Hematology with BMT Unit, A.O.U. Policlinico \"G. Rodolico-S. Marco\", 95123 Catania, Italy."
+                }
+              ]
+            },
+            {
+              "ForeName": "Patrick",
+              "Initials": "P",
+              "LastName": "Harrington",
+              "Identifier": [
+                "0000-0001-5704-466X"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Haematology, Guy's and St Thomas' NHS Foundation Trust, London SE1 9RT, UK."
+                }
+              ]
+            },
+            {
+              "ForeName": "Stefania",
+              "Initials": "S",
+              "LastName": "Stella",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Center of Experimental Oncology and Hematology, A.O.U. Policlinico \"G. Rodolico-S. Marco\", 95123 Catania, Italy."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Clinical and Experimental Medicine, University of Catania, 95123 Catania, Italy."
+                }
+              ]
+            },
+            {
+              "ForeName": "Michele",
+              "Initials": "M",
+              "LastName": "Massimino",
+              "Identifier": [
+                "0000-0001-5896-8573"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Center of Experimental Oncology and Hematology, A.O.U. Policlinico \"G. Rodolico-S. Marco\", 95123 Catania, Italy."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of General Surgery and Medical-Surgical Specialties, University of Catania, 95123 Catania, Italy."
+                }
+              ]
+            },
+            {
+              "ForeName": "Cristina",
+              "Initials": "C",
+              "LastName": "Tomarchio",
+              "Identifier": [
+                "0000-0002-1044-1008"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Center of Experimental Oncology and Hematology, A.O.U. Policlinico \"G. Rodolico-S. Marco\", 95123 Catania, Italy."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Precision Medicine in Medical, Surgical and Critical Care (Me.Pre.C.C.), University of Palermo, 90128 Palermo, Italy."
+                }
+              ]
+            },
+            {
+              "ForeName": "Elisa",
+              "Initials": "E",
+              "LastName": "Mauro",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Hematology with BMT Unit, A.O.U. Policlinico \"G. Rodolico-S. Marco\", 95123 Catania, Italy."
+                }
+              ]
+            },
+            {
+              "ForeName": "Marina S",
+              "Initials": "MS",
+              "LastName": "Parisi",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Hematology with BMT Unit, A.O.U. Policlinico \"G. Rodolico-S. Marco\", 95123 Catania, Italy."
+                }
+              ]
+            },
+            {
+              "ForeName": "Cinzia",
+              "Initials": "C",
+              "LastName": "Maugeri",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Hematology with BMT Unit, A.O.U. Policlinico \"G. Rodolico-S. Marco\", 95123 Catania, Italy."
+                }
+              ]
+            },
+            {
+              "ForeName": "Francesco",
+              "Initials": "F",
+              "LastName": "Di Raimondo",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Hematology with BMT Unit, A.O.U. Policlinico \"G. Rodolico-S. Marco\", 95123 Catania, Italy."
+                }
+              ]
+            },
+            {
+              "ForeName": "Giuseppe A",
+              "Initials": "GA",
+              "LastName": "Palumbo",
+              "Identifier": [
+                "0000-0003-1859-6319"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Hematology with BMT Unit, A.O.U. Policlinico \"G. Rodolico-S. Marco\", 95123 Catania, Italy."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Medical Surgical Sciences and Advanced Technologies \"G.F. Ingrassia\", University of Catania, 95123 Catania, Italy."
+                }
+              ]
+            },
+            {
+              "ForeName": "Livia",
+              "Initials": "L",
+              "LastName": "Manzella",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Center of Experimental Oncology and Hematology, A.O.U. Policlinico \"G. Rodolico-S. Marco\", 95123 Catania, Italy."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Clinical and Experimental Medicine, University of Catania, 95123 Catania, Italy."
+                }
+              ]
+            },
+            {
+              "ForeName": "Calogero",
+              "Initials": "C",
+              "LastName": "Vetro",
+              "Identifier": [
+                "0000-0003-1922-5157"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Hematology and Bone Marrow Transplantation Unit, Hospital of Bolzano (SABES-Azienda Sanitaria dell' Alto Adige), Teaching Hospital of Paracelsus Medical University, 39100 Bolzano, Italy."
+                }
+              ]
+            }
+          ],
+          "ArticleDate": [
+            {
+              "Day": "10",
+              "Year": "2026",
+              "Month": "02"
+            }
+          ],
+          "AbstractText": [
+            "<b>Background</b>: Acute myeloid leukemia (AML) is genomically heterogeneous, and translating baseline molecular data into individualized prognosis remains difficult. We assessed real-world outcomes and externally validated the Sanger Institute AML multistage prognostic model. <b>Methods</b>: This single-center, retrospective study included 73 AML patients who underwent targeted NGS profiling. In intensively treated patients, the published, validated Sanger AML multistage prognostic model was compared with observed 12- and 36-month clinical outcomes using quadratic-weighted Cohen's kappa. <b>Results</b>: Median age was 61 years, and median overall survival was 13 months, with the most significant survival differences driven by treatment intensity. <i>TP53</i> mutations occurred in 7 patients (9.6%) and were linked to primary refractoriness and extremely poor survival. <i>TP53</i> was the only independent predictor of death (HR 8.07, 95% CI 2.23-29.13; <i>p</i> = 0.0014). Model concordance was moderate at 12 months (29 evaluable cases; weighted κ = 0.52; alive/dead κ = 0.52) and fair-to-moderate at 36 months (23 cases; weighted κ = 0.46). The tool performed best for predicted death without remission, while most discrepancies involved patients expected to remain in first remission who later relapsed and died. <b>Conclusions</b>: <i>TP53</i> disruption dominates prognosis in real-world AML. The multistage tool supports early high-risk identification but shows limited long-term calibration, motivating the development of dynamic models integrating contemporary therapies and longitudinal min/serial NGS data."
+          ],
+          "ArticleTitle": "Integrating Genomic and Clinical Data in AML: Real-World Application of the Sanger Multistage Model.",
+          "PublicationTypeList": [
+            "Journal Article"
+          ],
+          "CopyrightInformation": ""
+        },
+        "OtherID": [],
+        "DateRevised": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "KeywordList": [
+          [
+            "Sangel AML model",
+            "TP53",
+            "acute myeloid leukemia",
+            "next-generation sequencing",
+            "prognosis"
+          ]
+        ],
+        "DateCompleted": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "InvestigatorList": [],
+        "MedlineJournalInfo": {
+          "Country": "Switzerland",
+          "MedlineTA": "Genes (Basel)",
+          "ISSNLinking": "2073-4425",
+          "NlmUniqueID": "101551097"
+        }
+      },
+      "PubmedData": {
+        "DOI": "10.3390/genes17020218",
+        "PMC": "PMC12941301"
+      },
+      "id": 41751601,
+      "PublicationStatus": "epublish",
+      "PubDate": "2026-03-01",
+      "JournalTitle": "Genes (Basel)",
+      "JournalTitle_All": "Genes",
+      "impact_factor": 0.0
+    },
+    {
+      "MedlineCitation": {
+        "PMID": "41751629",
+        "Article": {
+          "Journal": {
+            "ISSN": "2073-4425",
+            "Title": "Genes",
+            "JournalIssue": {
+              "Issue": "2",
+              "Volume": "17",
+              "PubDate": {
+                "Day": "20",
+                "Year": "2026",
+                "Month": "Feb"
+              }
+            },
+            "ISOAbbreviation": "Genes (Basel)"
+          },
+          "Language": [
+            "eng"
+          ],
+          "AuthorList": [
+            {
+              "ForeName": "Mouhamed",
+              "Initials": "M",
+              "LastName": "Mbaye",
+              "Identifier": [
+                "0009-0003-9017-795X"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Pharmaceutical Biophysics Laboratory, Department of Pharmacy, Faculty of Medicine, Pharmacy and Odontology, Cheikh Anta Diop University, Dakar BP. 5005, Senegal."
+                }
+              ]
+            },
+            {
+              "ForeName": "Fatimata",
+              "Initials": "F",
+              "LastName": "Mbaye",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Genomics Laboratory, Department of Animal Biology, Faculty of Science and Technology, Cheikh Anta Diop University, Dakar BP. 5005, Senegal."
+                }
+              ]
+            },
+            {
+              "ForeName": "Mbacke",
+              "Initials": "M",
+              "LastName": "Sembene",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Genomics Laboratory, Department of Animal Biology, Faculty of Science and Technology, Cheikh Anta Diop University, Dakar BP. 5005, Senegal."
+                }
+              ]
+            }
+          ],
+          "ArticleDate": [
+            {
+              "Day": "20",
+              "Year": "2026",
+              "Month": "02"
+            }
+          ],
+          "AbstractText": [
+            "<b>Background/Objectives</b>: The tumor suppressor gene <i>TP53</i> is one of the most frequently mutated genes in human cancers, with alterations predominantly affecting its DNA-binding domain (DBD). However, the mutational landscape and functional consequences of <i>TP53</i> variants remain poorly characterized in African populations. This study aimed to characterize mutations in exons 5-6 of <i>TP53</i> in oral cavity cancer (OCC), prostate cancer (PC), and breast cancer (BC) in a Senegalese population, and to assess their structural effects, functional consequences, and impact on protein-protein interactions with BCL-2. <b>Methods</b>: Seventy-eight archived tumor DNA samples from Senegalese patients with OCC, PC, and BC were analyzed. Variants were annotated using COSMIC and dbSNP databases. Functional impact was evaluated with PolyPhen-2. Structural stability changes (ΔΔG) were predicted using FoldX, conformational dynamics (ΔΔSvib) were assessed with ENCoM, and effects on the p53-BCL-2 interaction were analyzed using DDMut-PPI. Statistical analyses were also performed. <b>Results</b>: BC exhibited the highest <i>TP53</i> mutation frequency, whereas OCC showed greater mutational diversity. Exon-level analysis revealed a significant enrichment of exon 6 mutations in BC. Structural analyses indicated that exon 5 mutations across all cancers and mutations in OCC were predominantly destabilizing and associated with loss-of-function effects. In contrast, recurrent exon 6 mutations in PC and BC, particularly V217L and V218M, were predicted to stabilize the p53 structure. Conformational dynamics differences between exons were significant only in PC. All analyzed mutations were predicted to stabilize the p53-BCL-2 interaction. <b>Conclusions</b>: This integrative in silico study identified cancer and exon-specific <i>TP53</i> mutation patterns in a Senegalese population, highlighting exon 6 as a context-dependent hotspot with potential oncogenic implication in PC and BC. Despite its computational nature, the study provides valuable insights that merit further investigation."
+          ],
+          "ArticleTitle": "Integrative Computational Analysis of <i>TP53</i> Exon 5-6 Mutations in Oral Cavity, Prostate, and Breast Cancers in a Senegalese Population.",
+          "PublicationTypeList": [
+            "Journal Article"
+          ],
+          "CopyrightInformation": ""
+        },
+        "OtherID": [],
+        "DateRevised": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "KeywordList": [
+          [
+            "Senegal",
+            "TP53",
+            "bioinformatics",
+            "breast",
+            "cancer",
+            "mutation",
+            "oral cavity",
+            "prostate"
+          ]
+        ],
+        "DateCompleted": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "InvestigatorList": [],
+        "MedlineJournalInfo": {
+          "Country": "Switzerland",
+          "MedlineTA": "Genes (Basel)",
+          "ISSNLinking": "2073-4425",
+          "NlmUniqueID": "101551097"
+        }
+      },
+      "PubmedData": {
+        "DOI": "10.3390/genes17020245",
+        "PMC": "PMC12940178"
+      },
+      "id": 41751629,
+      "PublicationStatus": "epublish",
+      "PubDate": "2026-03-01",
+      "JournalTitle": "Genes (Basel)",
+      "JournalTitle_All": "Genes",
+      "impact_factor": 0.0
+    },
+    {
+      "MedlineCitation": {
+        "PMID": "41751506",
+        "Article": {
+          "Journal": {
+            "ISSN": "2073-4425",
+            "Title": "Genes",
+            "JournalIssue": {
+              "Issue": "2",
+              "Volume": "17",
+              "PubDate": {
+                "Day": "24",
+                "Year": "2026",
+                "Month": "Jan"
+              }
+            },
+            "ISOAbbreviation": "Genes (Basel)"
+          },
+          "Language": [
+            "eng"
+          ],
+          "AuthorList": [
+            {
+              "ForeName": "Venhar Gurbuz",
+              "Initials": "VG",
+              "LastName": "Can",
+              "Identifier": [
+                "0000-0002-9777-5173"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Medical Biology, Faculty of Medicine, Karabuk University, Karabuk 78100, Turkey."
+                }
+              ]
+            }
+          ],
+          "ArticleDate": [
+            {
+              "Day": "24",
+              "Year": "2026",
+              "Month": "01"
+            }
+          ],
+          "AbstractText": [
+            "<b>Background:</b> The present study set out to identify key miRNAs, TFs and signaling pathways associated with bladder cancer, with a view to elucidating the networks of miRNA-TF-gene interactions that may serve as potential molecular biomarkers for disease diagnosis. <b>Methods:</b> An integrative analysis was conducted using the publicly available microarray dataset GSE130598. Expression profanalyzede analyzed from 42 muscle-invasive bladder cancer (MIBC) tissues and 42 matched adjacent normal bladder tissues. After data preprocessing and normalization, differentially expressed genes (DEGs) were identified. To identify the associated biological processes and signaling pathways, functional enrichment analyses were conducted using the Gene Ontology (GO) and Kyoto Encyclopedia of Genes and Genomes (KEGG) databases. Protein-protein interaction (PPI) network analysis was then employed to identify hub genes and key molecular interaction modules associated with bladder cancer. <b>Results:</b> MYC, TP53, SP1, E2F1, E2F3, NFKB1, and TWIST1 were identified as central transcriptional regulators, indicating their roles in controlling genes involved in cell cycle regulation, DNA damage response, and tumor progression. Several miRNA families, including miR-200, miR-17, miR-29, miR-141, and miR-548, have been identified as key post-transcriptional regulators, suggesting their involvement in oncogenic signaling and cellular differentiation. PPI network analysis revealed MAPK3, AKT1, CHEK1, CDK1, AURKA, and AURKB as hub genes associated with cell proliferation, mitotic control, and intracellular signaling. <b>Conclusions:</b> Fundamental molecular processes underlying bladder cancer pathogenesis include cell cycle control, signal transduction, and genomic stability. These findings provide insight into the molecular regulatory landscape of MIBC and highlight potential targets for diagnostic and prognostic applications."
+          ],
+          "ArticleTitle": "Molecular Characterization of Muscle-Invasive Bladder Cancer: Key MicroRNAs, Transcription Factors, and Differentially Expressed Genes.",
+          "PublicationTypeList": [
+            "Journal Article"
+          ],
+          "CopyrightInformation": ""
+        },
+        "OtherID": [],
+        "DateRevised": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "KeywordList": [
+          [
+            "bladder cancer",
+            "differentially expressed genes",
+            "epigenetics",
+            "microRNAs",
+            "transcription factors"
+          ]
+        ],
+        "DateCompleted": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "InvestigatorList": [],
+        "MedlineJournalInfo": {
+          "Country": "Switzerland",
+          "MedlineTA": "Genes (Basel)",
+          "ISSNLinking": "2073-4425",
+          "NlmUniqueID": "101551097"
+        }
+      },
+      "PubmedData": {
+        "DOI": "10.3390/genes17020122",
+        "PMC": "PMC12940790"
+      },
+      "id": 41751506,
+      "PublicationStatus": "epublish",
+      "PubDate": "2026-03-01",
+      "JournalTitle": "Genes (Basel)",
+      "JournalTitle_All": "Genes",
+      "impact_factor": 0.0
+    },
+    {
+      "MedlineCitation": {
+        "PMID": "41751534",
+        "Article": {
+          "Journal": {
+            "ISSN": "2073-4425",
+            "Title": "Genes",
+            "JournalIssue": {
+              "Issue": "2",
+              "Volume": "17",
+              "PubDate": {
+                "Day": "28",
+                "Year": "2026",
+                "Month": "Jan"
+              }
+            },
+            "ISOAbbreviation": "Genes (Basel)"
+          },
+          "Language": [
+            "eng"
+          ],
+          "AuthorList": [
+            {
+              "ForeName": "Ammar Yasir Ahmed",
+              "Initials": "AYA",
+              "LastName": "Ahmed",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "College of Pharmacy, University of Al Maarif, Al Anbar P.O. Box 55431, Iraq."
+                }
+              ]
+            },
+            {
+              "ForeName": "Sevinç",
+              "Initials": "S",
+              "LastName": "Akçay",
+              "Identifier": [
+                "0000-0003-2961-3970"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Department of Molecular Biology and Genetics, Faculty of Science and Arts, Kırşehir Ahi Evran University, Kırşehir 40100, Türkiye."
+                }
+              ]
+            }
+          ],
+          "ArticleDate": [
+            {
+              "Day": "28",
+              "Year": "2026",
+              "Month": "01"
+            }
+          ],
+          "AbstractText": [
+            "Cancer patients are highly susceptible to infectious diseases due to malignancy- and treatment-induced immunosuppression. The coronavirus disease 2019 (COVID-19) pandemic highlighted this vulnerability, particularly in aggressive tumors such as triple-negative breast cancer (TNBC) and clear cell renal cell carcinoma (ccRCC). However, the molecular mechanisms linking cancer progression with COVID-19 severity remain poorly defined. This study aimed to identify shared molecular signatures between COVID-19 and TNBC, breast cancer, and ccRCC using integrative bioinformatics approaches.",
+            "A comprehensive in silico case-control analysis was conducted using publicly available GEO transcriptomic datasets (GSE164805, GSE139038, GSE45498, and GSE105261). Differentially expressed genes (DEGs) were identified by comparing mild and severe COVID-19 cases with each cancer type. Protein-protein interaction (PPI) networks were constructed to identify hub genes, followed by Gene Ontology (GO) and Kyoto Encyclopedia of Genes and Genomes (KEGG) pathway enrichment analyses. Regulatory networks involving microRNAs (miRNAs) and transcription factors (TFs) were also examined.",
+            "Shared hub genes were identified across COVID-19 and cancer datasets, including <i>IGF1</i>, <i>MMP9</i>, and <i>NOTCH1</i> in TNBC; <i>TOP2A</i>, <i>PXN</i>, and <i>CCNB1</i> in breast cancer; and <i>ASPM</i> and <i>TTK</i> in ccRCC. These genes are linked to immune regulation, inflammation, cell cycle control, and tumor progression. Enrichment analyses revealed convergent pathways such as MAPK signaling, cytokine-cytokine receptor interaction, Ras signaling, and proteoglycans in cancer. Key regulatory molecules, including miR-145-5p, miR-192-5p, miR-335-5p, and transcription factors NFKB1, BRCA1, and TP53, modulated both viral and oncogenic processes. Severe COVID-19 was associated with enhanced inflammatory and proliferation-related signaling across all cancer types.",
+            "This integrative, severity-stratified analysis identifies shared molecular and regulatory features linking severe COVID-19 with aggressive cancers, highlighting persistent immune activation and altered immune communication as common underlying themes without implying causality or clinical outcome effects. These findings provide a systems-level, hypothesis-generating framework for understanding virus-cancer interactions and may inform future biomarker discovery and immune-focused therapeutic strategies in vulnerable cancer populations."
+          ],
+          "ArticleTitle": "Genetically Shared Signatures Between COVID-19 and Cancer Identified Through In Silico Case-Control Analysis.",
+          "PublicationTypeList": [
+            "Journal Article"
+          ],
+          "CopyrightInformation": ""
+        },
+        "OtherID": [],
+        "DateRevised": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "KeywordList": [
+          [
+            "breast cancer",
+            "cancer patients",
+            "clear cell renal cell carcinoma",
+            "differentially expressed genes",
+            "triple-negative breast cancer"
+          ]
+        ],
+        "DateCompleted": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "InvestigatorList": [],
+        "MedlineJournalInfo": {
+          "Country": "Switzerland",
+          "MedlineTA": "Genes (Basel)",
+          "ISSNLinking": "2073-4425",
+          "NlmUniqueID": "101551097"
+        }
+      },
+      "PubmedData": {
+        "DOI": "10.3390/genes17020150",
+        "PMC": "PMC12940708"
+      },
+      "id": 41751534,
+      "PublicationStatus": "epublish",
+      "PubDate": "2026-03-01",
+      "JournalTitle": "Genes (Basel)",
+      "JournalTitle_All": "Genes",
+      "impact_factor": 0.0
+    },
+    {
+      "MedlineCitation": {
+        "PMID": "41751505",
+        "Article": {
+          "Journal": {
+            "ISSN": "2073-4425",
+            "Title": "Genes",
+            "JournalIssue": {
+              "Issue": "2",
+              "Volume": "17",
+              "PubDate": {
+                "Day": "24",
+                "Year": "2026",
+                "Month": "Jan"
+              }
+            },
+            "ISOAbbreviation": "Genes (Basel)"
+          },
+          "Language": [
+            "eng"
+          ],
+          "GrantList": [
+            {
+              "Agency": "National The Natural Science Foundation of China",
+              "Country": "",
+              "GrantID": "32402752"
+            },
+            {
+              "Agency": "Sichuan Science and Technology Program",
+              "Country": "",
+              "GrantID": "2021ZDZX0008, SCSZTD-2026-08"
+            },
+            {
+              "Agency": "Postdoctoral Fellowship Program of CPSF",
+              "Country": "",
+              "GrantID": "GZC20231860"
+            },
+            {
+              "Agency": "China Postdoctoral Science Foundation (2023M732514), China Agriculture Research System",
+              "Country": "",
+              "GrantID": "CARS-35"
+            },
+            {
+              "Agency": "Independent Research Fund of State Key Laboratory of Swine and Poultry Breeding Industry",
+              "Country": "",
+              "GrantID": "20252QQZ-G51"
+            }
+          ],
+          "AuthorList": [
+            {
+              "ForeName": "Siyu",
+              "Initials": "S",
+              "LastName": "Chen",
+              "Identifier": [
+                "0009-0004-2260-3934"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Farm Animal Germplasm Resources and Biotech Breeding Key Laboratory of Sichuan Province, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "State Key Laboratory of Swine and Poultry Breeding Industry, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Key Laboratory of Livestock and Poultry Multi-Omics, Ministry of Agriculture and Rural Affairs, College of Animal and Technology, Sichuan Agricultural University, Chengdu 611130, China."
+                }
+              ]
+            },
+            {
+              "ForeName": "Jiawei",
+              "Initials": "J",
+              "LastName": "Lu",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Farm Animal Germplasm Resources and Biotech Breeding Key Laboratory of Sichuan Province, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "State Key Laboratory of Swine and Poultry Breeding Industry, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Key Laboratory of Livestock and Poultry Multi-Omics, Ministry of Agriculture and Rural Affairs, College of Animal and Technology, Sichuan Agricultural University, Chengdu 611130, China."
+                }
+              ]
+            },
+            {
+              "ForeName": "Yuqian",
+              "Initials": "Y",
+              "LastName": "Si",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Farm Animal Germplasm Resources and Biotech Breeding Key Laboratory of Sichuan Province, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "State Key Laboratory of Swine and Poultry Breeding Industry, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Key Laboratory of Livestock and Poultry Multi-Omics, Ministry of Agriculture and Rural Affairs, College of Animal and Technology, Sichuan Agricultural University, Chengdu 611130, China."
+                }
+              ]
+            },
+            {
+              "ForeName": "Lei",
+              "Initials": "L",
+              "LastName": "Chen",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Farm Animal Germplasm Resources and Biotech Breeding Key Laboratory of Sichuan Province, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "State Key Laboratory of Swine and Poultry Breeding Industry, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Key Laboratory of Livestock and Poultry Multi-Omics, Ministry of Agriculture and Rural Affairs, College of Animal and Technology, Sichuan Agricultural University, Chengdu 611130, China."
+                }
+              ]
+            },
+            {
+              "ForeName": "Ye",
+              "Initials": "Y",
+              "LastName": "Zhao",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Farm Animal Germplasm Resources and Biotech Breeding Key Laboratory of Sichuan Province, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "State Key Laboratory of Swine and Poultry Breeding Industry, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Key Laboratory of Livestock and Poultry Multi-Omics, Ministry of Agriculture and Rural Affairs, College of Animal and Technology, Sichuan Agricultural University, Chengdu 611130, China."
+                }
+              ]
+            },
+            {
+              "ForeName": "Lili",
+              "Initials": "L",
+              "LastName": "Niu",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Farm Animal Germplasm Resources and Biotech Breeding Key Laboratory of Sichuan Province, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "State Key Laboratory of Swine and Poultry Breeding Industry, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Key Laboratory of Livestock and Poultry Multi-Omics, Ministry of Agriculture and Rural Affairs, College of Animal and Technology, Sichuan Agricultural University, Chengdu 611130, China."
+                }
+              ]
+            },
+            {
+              "ForeName": "Yan",
+              "Initials": "Y",
+              "LastName": "Wang",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Farm Animal Germplasm Resources and Biotech Breeding Key Laboratory of Sichuan Province, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "State Key Laboratory of Swine and Poultry Breeding Industry, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Key Laboratory of Livestock and Poultry Multi-Omics, Ministry of Agriculture and Rural Affairs, College of Animal and Technology, Sichuan Agricultural University, Chengdu 611130, China."
+                }
+              ]
+            },
+            {
+              "ForeName": "Xiaofeng",
+              "Initials": "X",
+              "LastName": "Zhou",
+              "Identifier": [
+                "0000-0002-7847-4383"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Farm Animal Germplasm Resources and Biotech Breeding Key Laboratory of Sichuan Province, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "State Key Laboratory of Swine and Poultry Breeding Industry, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Key Laboratory of Livestock and Poultry Multi-Omics, Ministry of Agriculture and Rural Affairs, College of Animal and Technology, Sichuan Agricultural University, Chengdu 611130, China."
+                }
+              ]
+            },
+            {
+              "ForeName": "Linyuan",
+              "Initials": "L",
+              "LastName": "Shen",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Farm Animal Germplasm Resources and Biotech Breeding Key Laboratory of Sichuan Province, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "State Key Laboratory of Swine and Poultry Breeding Industry, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Key Laboratory of Livestock and Poultry Multi-Omics, Ministry of Agriculture and Rural Affairs, College of Animal and Technology, Sichuan Agricultural University, Chengdu 611130, China."
+                }
+              ]
+            },
+            {
+              "ForeName": "Ya",
+              "Initials": "Y",
+              "LastName": "Tan",
+              "Identifier": [
+                "0000-0003-2128-2396"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Institute of Animal Husbandry and Veterinary, Guizhou Academy of Agricultural Science, Guiyang 550005, China."
+                }
+              ]
+            },
+            {
+              "ForeName": "Li",
+              "Initials": "L",
+              "LastName": "Zhu",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Farm Animal Germplasm Resources and Biotech Breeding Key Laboratory of Sichuan Province, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "State Key Laboratory of Swine and Poultry Breeding Industry, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Key Laboratory of Livestock and Poultry Multi-Omics, Ministry of Agriculture and Rural Affairs, College of Animal and Technology, Sichuan Agricultural University, Chengdu 611130, China."
+                }
+              ]
+            },
+            {
+              "ForeName": "Mailin",
+              "Initials": "M",
+              "LastName": "Gan",
+              "Identifier": [
+                "0000-0001-9900-3559"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Farm Animal Germplasm Resources and Biotech Breeding Key Laboratory of Sichuan Province, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "State Key Laboratory of Swine and Poultry Breeding Industry, Sichuan Agricultural University, Chengdu 611130, China."
+                },
+                {
+                  "Identifier": [],
+                  "Affiliation": "Key Laboratory of Livestock and Poultry Multi-Omics, Ministry of Agriculture and Rural Affairs, College of Animal and Technology, Sichuan Agricultural University, Chengdu 611130, China."
+                }
+              ]
+            }
+          ],
+          "ArticleDate": [
+            {
+              "Day": "24",
+              "Year": "2026",
+              "Month": "01"
+            }
+          ],
+          "AbstractText": [
+            "<b>Background</b>: Ovarian granulosa cells (GCs) play a pivotal role in folliculogenesis, and their dysfunction is central to disorders such as polycystic ovary syndrome (PCOS) and premature ovarian failure (POF). MicroRNAs (miRNAs) have emerged as crucial post-transcriptional regulators of GC homeostasis. <b>Method</b>: This review synthesizes current evidence by systematically analyzing relevant studies, integrating data from in vitro GC models, animal experiments, human cell lines, and clinical samples to elucidate the specific mechanisms by which miRNAs regulate GCs. <b>Results</b>: miRNAs precisely modulate GC proliferation, apoptosis, steroidogenesis, and oxidative stress responses by targeting key signaling pathways (e.g., PI3K/AKT/mTOR, TGF-β/SMAD) and functional genes (e.g., <i>TP53</i>, <i>CYP19A1</i>). Exosomal miRNAs serve as vital mediators of communication within the follicular microenvironment. To date, nearly 200 miRNAs have been associated with PCOS. <b>Conclusions</b>: miRNAs constitute a decisive regulatory network governing GC fate, offering promising therapeutic targets for PCOS and POF. However, significant challenges remain, primarily miRNA pleiotropy and the lack of follicle-specific delivery systems. Future clinical translation requires rigorous validation in human-relevant models."
+          ],
+          "ArticleTitle": "The Role and Mechanisms of miRNAs on Ovarian Granulosa Cells: A Literature Review.",
+          "PublicationTypeList": [
+            "Journal Article",
+            "Review"
+          ],
+          "CopyrightInformation": ""
+        },
+        "OtherID": [],
+        "DateRevised": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "KeywordList": [
+          [
+            "follicular atresia",
+            "granulosa cells",
+            "miRNAs",
+            "oxidative stress",
+            "research progress"
+          ]
+        ],
+        "DateCompleted": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "InvestigatorList": [],
+        "MedlineJournalInfo": {
+          "Country": "Switzerland",
+          "MedlineTA": "Genes (Basel)",
+          "ISSNLinking": "2073-4425",
+          "NlmUniqueID": "101551097"
+        }
+      },
+      "PubmedData": {
+        "DOI": "10.3390/genes17020121",
+        "PMC": "PMC12940779"
+      },
+      "id": 41751505,
+      "PublicationStatus": "epublish",
+      "PubDate": "2026-03-01",
+      "JournalTitle": "Genes (Basel)",
+      "JournalTitle_All": "Genes",
+      "impact_factor": 0.0
+    },
+    {
+      "MedlineCitation": {
+        "PMID": "41751868",
+        "Article": {
+          "Journal": {
+            "ISSN": "1422-0067",
+            "Title": "International journal of molecular sciences",
+            "JournalIssue": {
+              "Issue": "4",
+              "Volume": "27",
+              "PubDate": {
+                "Day": "11",
+                "Year": "2026",
+                "Month": "Feb"
+              }
+            },
+            "ISOAbbreviation": "Int J Mol Sci"
+          },
+          "Language": [
+            "eng"
+          ],
+          "AuthorList": [
+            {
+              "ForeName": "Rong",
+              "Initials": "R",
+              "LastName": "Bu",
+              "Identifier": [
+                "0000-0002-6853-1049"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Genomic Analytics, Research and Innovation, King Faisal Specialist Hospital and Research Centre, Riyadh 11211, Saudi Arabia."
+                }
+              ]
+            },
+            {
+              "ForeName": "Kaleem",
+              "Initials": "K",
+              "LastName": "Iqbal",
+              "Identifier": [
+                "0000-0001-5634-5030"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Genomic Analytics, Research and Innovation, King Faisal Specialist Hospital and Research Centre, Riyadh 11211, Saudi Arabia."
+                }
+              ]
+            },
+            {
+              "ForeName": "Sandeep Kumar",
+              "Initials": "SK",
+              "LastName": "Parvathareddy",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Human Cancer Genomic Research, Research and Innovation, King Faisal Specialist Hospital and Research Centre, Riyadh 11211, Saudi Arabia."
+                }
+              ]
+            },
+            {
+              "ForeName": "Saud",
+              "Initials": "S",
+              "LastName": "Azam",
+              "Identifier": [
+                "0000-0002-8091-5280"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Human Cancer Genomic Research, Research and Innovation, King Faisal Specialist Hospital and Research Centre, Riyadh 11211, Saudi Arabia."
+                }
+              ]
+            },
+            {
+              "ForeName": "Zeeshan",
+              "Initials": "Z",
+              "LastName": "Qadri",
+              "Identifier": [
+                "0000-0003-4026-8987"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Human Cancer Genomic Research, Research and Innovation, King Faisal Specialist Hospital and Research Centre, Riyadh 11211, Saudi Arabia."
+                }
+              ]
+            },
+            {
+              "ForeName": "Eman A",
+              "Initials": "EA",
+              "LastName": "Abdul Razzaq",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Translational Oncology Research, Research and Innovation, King Faisal Specialist Hospital and Research Centre, Riyadh 11211, Saudi Arabia."
+                }
+              ]
+            },
+            {
+              "ForeName": "Fouad",
+              "Initials": "F",
+              "LastName": "Al-Dayel",
+              "Identifier": [],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Anatomic Pathology Department, King Faisal Specialist Hospital and Research Centre, Riyadh 11211, Saudi Arabia."
+                }
+              ]
+            },
+            {
+              "ForeName": "Abdul K",
+              "Initials": "AK",
+              "LastName": "Siraj",
+              "Identifier": [
+                "0000-0003-2162-6857"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Translational Oncology Research, Research and Innovation, King Faisal Specialist Hospital and Research Centre, Riyadh 11211, Saudi Arabia."
+                }
+              ]
+            },
+            {
+              "ForeName": "Khawla S",
+              "Initials": "KS",
+              "LastName": "Al-Kuraya",
+              "Identifier": [
+                "0000-0002-4126-3419"
+              ],
+              "AffiliationInfo": [
+                {
+                  "Identifier": [],
+                  "Affiliation": "Human Cancer Genomic Research, Research and Innovation, King Faisal Specialist Hospital and Research Centre, Riyadh 11211, Saudi Arabia."
+                }
+              ]
+            }
+          ],
+          "ArticleDate": [
+            {
+              "Day": "11",
+              "Year": "2026",
+              "Month": "02"
+            }
+          ],
+          "AbstractText": [
+            "Early-onset breast cancer (EOBC) is disproportionately common in Saudi Arabia, where women present nearly a decade earlier than in Western countries, suggesting unique inherited susceptibility. While <i>BRCA1/2</i> explain part of the hereditary risk, the contribution of rare coding variants in Arab EOBC remains unclear. Whole-exome sequencing was performed on germline DNA from 102 unrelated Saudi EOBC patients and 1395 cancer-free controls recruited from the same national Saudi cohort. Rare variants were defined by stringent frequency and quality thresholds and classified as rare loss-of-function (RLOF) or rare predicted damaging variants (RPDVs). Gene-level case-control analyses were conducted using burden tests, with exome-wide significance set at <i>p</i> < 2.5 × 10<sup>-6</sup>. RLOF variants in <i>BRCA1</i> (6.9% of EOBC vs. 0.14% of controls; OR = 51.3; <i>p</i> < 1.0 × 10<sup>-10</sup>) and RPDVs in <i>TP53</i> (4.9% vs. 0.36%; OR = 14.3; <i>p</i> = 5.39 × 10<sup>-8</sup>) demonstrated strong associations. Sequence Kernel Association Test (SKAT) analysis identified <i>NOTCH4</i> and <i>OR12D3</i> and reinforced burden-based significance in <i>GUCY2F</i>, <i>FRMPD3</i>, and <i>SHROOM2</i>. No enriched signaling pathway emerged, indicating heterogeneous rare-variant mechanisms. This first germline exome-wide rare-variant association study in Saudi EOBC identifies substantial enrichment driven by <i>BRCA1</i>, <i>TP53</i>, and additional candidate genes, supporting population-specific genetic risk evaluation and the need for replication in larger Arab cohorts."
+          ],
+          "ArticleTitle": "Exome-Wide Association Analysis Identifies Rare Germline Susceptibility Variants in Early-Onset Breast Cancer Among Saudi Women.",
+          "PublicationTypeList": [
+            "Journal Article"
+          ],
+          "CopyrightInformation": ""
+        },
+        "OtherID": [],
+        "DateRevised": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "KeywordList": [
+          [
+            "Saudi Arabia",
+            "breast neoplasms",
+            "exome sequencing",
+            "genetic predisposition to disease",
+            "germ-line mutation",
+            "young adult"
+          ]
+        ],
+        "DateCompleted": {
+          "Day": "01",
+          "Year": "2026",
+          "Month": "03"
+        },
+        "InvestigatorList": [],
+        "MedlineJournalInfo": {
+          "Country": "Switzerland",
+          "MedlineTA": "Int J Mol Sci",
+          "ISSNLinking": "1422-0067",
+          "NlmUniqueID": "101092791"
+        }
+      },
+      "PubmedData": {
+        "DOI": "10.3390/ijms27041732",
+        "PMC": "PMC12940663"
+      },
+      "id": 41751868,
+      "PublicationStatus": "epublish",
+      "PubDate": "2026-03-01",
+      "JournalTitle": "Int J Mol Sci",
+      "JournalTitle_All": "International journal of molecular sciences",
+      "impact_factor": 0.0
+    }
+  ]
+}

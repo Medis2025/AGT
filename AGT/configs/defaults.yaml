@@ -1,0 +1,152 @@
+# =========================================================
+# AGT Default Global Configuration
+# =========================================================
+# This file defines global default behaviors for the AGT
+# runtime system. All branches and runtimes inherit these
+# values unless explicitly overridden.
+# =========================================================
+
+
+system:
+
+  name: AGT
+  version: 0.1
+  description: Agent Graph Toolkit
+
+  # environment tag
+  environment: dev
+
+
+# =========================================================
+# Execution Limits
+# =========================================================
+
+limits:
+
+  # Maximum steps allowed in a plan
+  max_plan_steps: 10
+
+  # Maximum tools executed in a single plan
+  max_tools_per_plan: 5
+
+  # Maximum candidate results stored per task
+  max_candidates: 50
+
+  # Maximum entities returned in final response
+  max_entities: 20
+
+
+# =========================================================
+# Timeout Configuration
+# =========================================================
+
+timeouts:
+
+  # HTTP API timeout (seconds)
+  api_request: 10
+
+  # LLM generation timeout
+  llm_request: 60
+
+  # tool execution timeout
+  tool_execution: 30
+
+
+# =========================================================
+# Retry Strategy
+# =========================================================
+
+retry:
+
+  api:
+
+    max_retries: 3
+    backoff_factor: 1.5
+
+  llm:
+
+    max_retries: 2
+    backoff_factor: 2
+
+
+# =========================================================
+# Logging
+# =========================================================
+
+logging:
+
+  level: INFO
+
+  # enable structured trace logs
+  enable_trace: true
+
+  # log execution timing
+  enable_timing: true
+
+
+# =========================================================
+# Cache Configuration
+# =========================================================
+
+cache:
+
+  enable: true
+
+  # cache ttl in seconds
+  ttl_seconds: 3600
+
+  # maximum cached entries
+  max_entries: 1000
+
+
+# =========================================================
+# Planner Defaults
+# =========================================================
+
+planner:
+
+  # allow planner to infer dependencies
+  enable_dependency_rules: true
+
+  # allow planner to skip completed tasks
+  enable_task_skip: true
+
+
+# =========================================================
+# Router Defaults
+# =========================================================
+
+router:
+
+  enable_intent_router: true
+
+  enable_rule_router: true
+
+  enable_disambiguation: true
+
+
+# =========================================================
+# Tool Execution Defaults
+# =========================================================
+
+tools:
+
+  # whether tools can run in parallel
+  allow_parallel_execution: false
+
+  max_parallel_tools: 4
+
+
+# =========================================================
+# Response Defaults
+# =========================================================
+
+response:
+
+  include_provenance: true
+
+  include_evidence: true
+
+  include_scores: true
+
+  max_evidence_per_entity: 5
